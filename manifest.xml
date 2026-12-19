@@ -2,7 +2,7 @@
 <RenoiseScriptingTool doc_version="0">
   <ApiVersion>6.2</ApiVersion>
   <Id>com.pvlierop.OxygenPro</Id>
-  <Version>0.79</Version>
+  <Version>0.80</Version>
   <Author>pvlierop</Author>
   <Name>Oxygen Pro</Name>
   <Category>Midi Controllers</Category>

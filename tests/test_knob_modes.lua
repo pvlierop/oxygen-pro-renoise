@@ -18,11 +18,11 @@ return {
 
   { "the knob mode changes and is shown in the status", function(env)
     press(env, PAN)
-    env.expect(env.status():find("knobs: pan", 1, true), "status: knobs: pan")
+    env.expect(env.status():find("Knobs: Pan", 1, true), "status: knobs: pan")
     press(env, SENDS)
-    env.expect(env.status():find("knobs: sends", 1, true), "status: knobs: sends")
+    env.expect(env.status():find("Knobs: Sends", 1, true), "status: knobs: sends")
     press(env, DEVICE)
-    env.expect(env.status():find("knobs: device", 1, true), "status: knobs: device")
+    env.expect(env.status():find("Knobs: Device", 1, true), "status: knobs: device")
   end },
 
   { "edit mode: the knob mode changes, the view stays", function(env)
@@ -30,7 +30,7 @@ return {
     env.expect(env.frame == 1, "edit mode in the Pattern Editor")
     press(env, PAN)
     env.expect(env.frame == 1, "Pan in edit mode: stays in the Pattern Editor")
-    env.expect(env.status():find("knobs: pan", 1, true), "knob mode still changed")
+    env.expect(env.status():find("Knobs: Edit (then Pan)", 1, true), "edit mode keeps the knobs; Pan comes after: " .. env.status())
   end },
 
   { "pattern mode: the view stays too", function(env)

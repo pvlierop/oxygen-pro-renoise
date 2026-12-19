@@ -19,11 +19,22 @@ return {
 
   { "short press cycles instrument -> edit -> pattern -> instrument", function(env)
     env.press_encoder()
-    env.expect(env.status():find("EDIT mode", 1, true), "1st press: edit mode")
+    env.expect(env.status():find("Pads: Edit", 1, true), "1st press: edit mode")
     env.press_encoder()
-    env.expect(env.status():find("PATTERN mode", 1, true), "2nd press: pattern mode")
+    env.expect(env.status():find("Pads: Pattern", 1, true), "2nd press: pattern mode")
     env.press_encoder()
-    env.expect(env.status():find("INSTRUMENT mode", 1, true), "3rd press: instrument mode")
+    env.expect(env.status():find("Pads: Instrument", 1, true), "3rd press: instrument mode")
+  end },
+
+  { "the status line shows both modes, whenever one of them changes", function(env)
+    env.cc(85, 127, 16)    -- Pan
+    env.expect(env.status():find("Pads: Instrument | Knobs: Pan", 1, true), env.status())
+    env.press_encoder()
+    env.expect(env.status():find("Pads: Edit (pads edit, encoder = cursor) | Knobs: Edit (then Pan)", 1, true), env.status())
+    env.press_encoder()
+    env.expect(env.status():find("Pads: Pattern (tap = queue, double tap = now) | Knobs: Pan", 1, true), env.status())
+    env.cc(87, 127, 16)    -- Sends
+    env.expect(env.status():find("Pads: Pattern | Knobs: Sends", 1, true), env.status())
   end },
 
   { "edit mode opens the Pattern Editor", function(env)

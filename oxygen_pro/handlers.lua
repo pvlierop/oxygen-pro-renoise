@@ -32,7 +32,7 @@ local PATTERN_EDITOR_FRAME, edit_track, handle_edit_knob = M_edit.PATTERN_EDITOR
 local move_line = M_edit.move_line
 local pattern_enter, pattern_page_step = M_pattern.pattern_enter, M_pattern.pattern_page_step
 local back_row_turn = M_back_row.back_row_turn
-local macros_active, toggle_macros = M_back_row.macros_active, M_back_row.toggle_macros
+local macros_active, show_modes, toggle_macros = M_back_row.macros_active, M_back_row.show_modes, M_back_row.toggle_macros
 local handle_pad_off, handle_pad_on, release_sounding_notes, shift_pad_octave = M_pads.handle_pad_off, M_pads.handle_pad_on, M_pads.release_sounding_notes, M_pads.shift_pad_octave
 local step_preset = M_pads.step_preset
 
@@ -240,10 +240,10 @@ end
 -- Pad modes, cycled with the encoder press. Edit mode opens the Pattern
 -- Editor, where the edit pads work.
 local PAD_MODES = { "instrument", "edit", "pattern" }
-local PAD_MODE_TEXT = {
-  instrument = "pads: INSTRUMENT mode - pads play notes, encoder = views",
-  edit = "pads: EDIT mode - pads edit, encoder moves the cursor",
-  pattern = "pads: PATTERN mode - tap = queue pattern, double tap = now",
+local PAD_MODE_HINT = {
+  instrument = "pads play notes, encoder = views",
+  edit = "pads edit, encoder = cursor",
+  pattern = "tap = queue, double tap = now",
 }
 
 local function step_pad_mode(direction)
@@ -271,7 +271,7 @@ local function step_pad_mode(direction)
     local song = current_song()
     if song then pattern_enter(song) end
   end
-  status(PAD_MODE_TEXT[mode])
+  show_modes(PAD_MODE_HINT[mode])
 end
 
 -- Encoder push: held while turning = instruments; a short press without
@@ -411,8 +411,8 @@ local function set_knob_mode(mode)
       state.macros_on = false
       state.takeover = {}
     end
-    status("knobs: " .. mode)
   end
+  show_modes()
   if mode == "device" then   -- nothing selected yet: take the first effect
     local song = current_song()
     if song then ensure_selected_device(song) end

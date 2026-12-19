@@ -5,6 +5,13 @@ are the `<Version>` in `manifest.xml`. Dates were not recorded.
 
 Versions 0.1 to 0.26 are summarised from notes and are less detailed.
 
+## 0.80
+
+- **Better status line.** A change of the pad mode, the knob mode or the Sampler macros now
+  shows both modes on one line, for example *Pads: Edit (pads edit, encoder = cursor) |
+  Knobs: Edit (then Pan)*. Before, each change showed only its own part (*knobs: pan*,
+  *pads: EDIT mode ...*). Pressing the same knob mode again shows the line too.
+
 ## 0.79
 
 - **Sampler macros: automatic or toggle.** With the instrument editor **attached**, the

@@ -34,9 +34,9 @@ return {
 
   { "toggle again: back to the knob mode", function(env)
     macros_on(env)
-    env.expect(env.status():find("instrument macros", 1, true), "status: instrument macros")
+    env.expect(env.status():find("Sampler macros", 1, true), "status: instrument macros")
     toggle(env)
-    env.expect(env.status():find("knobs: device", 1, true), "status names the knob mode again")
+    env.expect(env.status():find("Knobs: Device", 1, true), "status names the knob mode again")
     local macro = env.song.selected_instrument.macros[1]
     env.knob(1, 64); env.knob(1, 127)
     env.expect(macro.value == 0.5, "macros are not touched any more")
@@ -78,7 +78,7 @@ return {
     macros_on(env)
     env.frame = 2   -- Mixer (the encoder, the mouse, ...)
     env.tick()
-    env.expect(env.status():find("knobs: device", 1, true), "status: " .. env.status())
+    env.expect(env.status():find("Knobs: Device", 1, true), "status: " .. env.status())
     local macro = env.song.selected_instrument.macros[3]
     env.knob(3, 64); env.knob(3, 127)
     env.expect(macro.value == 0.5, "Mixer: knobs are not the macros")
@@ -91,7 +91,7 @@ return {
   { "pressing Pan switches the macros off and sets the mode, without a view change", function(env)
     macros_on(env)
     env.cc(PAN, 127, 16)
-    env.expect(env.status():find("knobs: pan", 1, true), "status: " .. env.status())
+    env.expect(env.status():find("Knobs: Pan", 1, true), "status: " .. env.status())
     env.expect(env.frame == SAMPLER, "the view stays, got frame " .. env.frame)
     local macro = env.song.selected_instrument.macros[1]
     env.knob(1, 64); env.knob(1, 127)
@@ -130,7 +130,7 @@ return {
     env.frame = 1
     env.tick()
     toggle(env)
-    env.expect(env.status():find("instrument macros", 1, true), "toggle accepted: " .. env.status())
+    env.expect(env.status():find("Sampler macros", 1, true), "toggle accepted: " .. env.status())
     local macro = env.song.selected_instrument.macros[1]
     env.knob(1, 64); env.knob(1, 127)
     env.expect(macro.value == 1, "macro set from the Pattern Editor")
@@ -139,7 +139,7 @@ return {
     env.knob(1, 64); env.knob(1, 0)
     env.expect(macro.value == 0, "still on in the Mixer: the editor is a window of its own")
     env.cc(PAN, 127, 16)
-    env.expect(env.status():find("knobs: pan", 1, true), "Pan switches the macros off")
+    env.expect(env.status():find("Knobs: Pan", 1, true), "Pan switches the macros off")
     env.tick()
     env.knob(1, 64); env.knob(1, 127)
     env.expect(macro.value == 0, "macro untouched after Pan")
@@ -151,7 +151,7 @@ return {
     toggle(env)
     env.editor_detached = false
     env.tick()
-    env.expect(env.status():find("knobs: device", 1, true), "off: " .. env.status())
+    env.expect(env.status():find("Knobs: Device", 1, true), "off: " .. env.status())
   end },
 
   { "the log tells when the mixer and the instrument editor are detached or attached", function(env)

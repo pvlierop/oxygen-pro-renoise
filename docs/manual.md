@@ -274,7 +274,7 @@ the bank, including changes made with the mouse or undo.
 ### Knobs
 
 You choose the knob mode on the keyboard with **Shift + pad**. The status bar shows
-it, for example *knobs: pan*. The tool starts in **device** mode. All knobs follow the
+it, for example *Pads: Instrument | Knobs: Pan* (see [Status line](#status-line)). The tool starts in **device** mode. All knobs follow the
 [takeover mode](#takeover-mode).
 
 Choosing a knob mode never changes the view. Pan, Device and Sends are general
@@ -328,7 +328,7 @@ and for Back + turn in Pan and Sends mode:
 
 Turning the other way starts at ×1 again. For the smallest step, turn slowly.
 
-The status bar shows the mode, for example *pads: PATTERN mode*. See [Pads](#pads)
+The status bar shows both modes, for example *Pads: Pattern (tap = queue, double tap = now) | Knobs: Pan*. See [Pads](#pads)
 for what the pads do in each mode. Each press is one step; from pattern mode the next press goes back to instrument mode.
 
 **The tool starts in instrument mode.** Reconnecting the keyboard or loading another
@@ -504,6 +504,20 @@ have several pages; **<< / >>** flip between them (see below).
   you flip to another page yourself, the pads stay there so they don't jump away
   while you choose; once a pattern on that page plays, they follow again.
   Entering pattern mode shows the playing pattern's page.
+
+#### Status line
+
+Whenever the pad mode, the knob mode or the Sampler macros change, the status bar (bottom
+left of the Renoise window) shows **both modes** on one line:
+
+| Example | Meaning |
+|---|---|
+| *Pads: Instrument \| Knobs: Pan* | pads play notes, the knobs are in Pan mode |
+| *Pads: Edit (pads edit, encoder = cursor) \| Knobs: Edit (then Pan)* | edit mode: the knobs edit the pattern; Pan is the mode they return to |
+| *Pads: Pattern (tap = queue, double tap = now) \| Knobs: Device* | pattern mode |
+| *Pads: Instrument \| Knobs: Sampler macros (automatic)* | the macros switched on by themselves |
+
+The short explanation after the pad mode only appears when the pad mode changes.
 
 #### Sampler macros (automatic or toggle)
 
@@ -717,7 +731,7 @@ The keyboard handles these itself, and they never reach the tool:
 | Faders or knobs do nothing at first | Takeover mode *Catch*: move the control past the current value, or choose *Immediate* or *Scale* in the settings window. |
 | Pads don't play | Renoise MIDI preferences: add the input side of the virtual MIDI port (`Midi Through Port-0`, `IAC Driver Bus 1` or a loopMIDI port) as an input. Settings window: *Pad notes output* shouldn't be *Off*, and on macOS the IAC Driver must be switched on (see *The virtual MIDI port for the pads*). |
 | Keys don't play | Renoise MIDI preferences: add `Oxygen Pro 49 USB MIDI` as an input. |
-| Pads don't play notes, but edit or launch patterns | The pads are in **edit** or **pattern mode**. Press the encoder until the status bar says *pads: INSTRUMENT mode*. |
+| Pads don't play notes, but edit or launch patterns | The pads are in **edit** or **pattern mode**. Press the encoder until the status bar says *Pads: Instrument*. |
 | Errors | The tool writes errors and connection messages to `oxygen.log` in its folder (`~/.config/Renoise/V3.5.4/Scripts/Tools/com.pvlierop.OxygenPro.xrnx/`). They also appear in **Tools → Scripting Terminal & Editor**, starting with `Oxygen Pro:`. |
 | << / >> do nothing | The song needs more than one pattern in the **sequence**. At the first or last position they do nothing, by design. |
 | Renoise crashes when quitting | Linux: Renoise's ALSA MIDI scheduler is on while *Keyboard output* is set to `Renoise MIDI output`. Use setup A or B from [Linux: Renoise's ALSA MIDI scheduler](#linux-renoises-alsa-midi-scheduler). If Renoise hangs after the crash (its crash handler can get stuck), end the process. Renoise saves a backup to `CrashBackups/`. |

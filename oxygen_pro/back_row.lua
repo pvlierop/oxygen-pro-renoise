@@ -44,17 +44,35 @@ local function macros_active()
   return state.macros_on and sampler_visible()
 end
 
+-- One status line with both modes, shown whenever one of them changes:
+--   Pads: Edit (pads edit, encoder = cursor) | Knobs: Pan
+-- `pad_hint` (optional) is the short explanation after the pad mode.
+local PAD_NAMES = { instrument = "Instrument", edit = "Edit", pattern = "Pattern" }
+local KNOB_NAMES = { volume = "Volume", pan = "Pan", device = "Device", sends = "Sends" }
+local function show_modes(pad_hint, note)
+  local knobs
+  if macros_active() then
+    knobs = "Sampler macros"
+  elseif state.pad_mode == "edit" then
+    knobs = "Edit (then " .. (KNOB_NAMES[state.knob_mode] or state.knob_mode) .. ")"
+  else
+    knobs = KNOB_NAMES[state.knob_mode] or state.knob_mode
+  end
+  local pads = (PAD_NAMES[state.pad_mode] or state.pad_mode) .. (pad_hint and (" (" .. pad_hint .. ")") or "")
+  status(("Pads: %s | Knobs: %s%s"):format(pads, knobs, note and (" " .. note) or ""))
+end
+
 -- Shift layer pad (CC 0): knobs <-> instrument macros. Only with the instrument
 -- editor on screen.
 local function toggle_macros()
   if state.macros_on then
     state.macros_on = false
     state.takeover = {}   -- the knobs change function: fresh takeover
-    status("knobs: " .. state.knob_mode)
+    show_modes()
   elseif sampler_visible() then
     state.macros_on = true
     state.takeover = {}
-    status("knobs: instrument macros")
+    show_modes()
   else
     status("open a Sampler tab first")
   end
@@ -73,12 +91,12 @@ local function sync_macros()
   if state.macros_on and not (tab or detached) then
     state.macros_on = false
     state.takeover = {}
-    status("knobs: " .. state.knob_mode)
+    show_modes()
   end
   if not detached and tab and not state.sampler_tab_before and not state.macros_on then
     state.macros_on = true
     state.takeover = {}
-    status("knobs: instrument macros (automatic)")
+    show_modes(nil, "(automatic)")
   end
   state.sampler_tab_before = tab
 
@@ -295,6 +313,7 @@ return {
   back_row_turn = back_row_turn,
   instrument_editor_showing = instrument_editor_showing,
   macros_active = macros_active,
+  show_modes = show_modes,
   sampler_visible = sampler_visible,
   toggle_macros = toggle_macros,
   sync_macros = sync_macros,

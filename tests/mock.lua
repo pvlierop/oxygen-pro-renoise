@@ -474,7 +474,7 @@ function M.new(opts)
   function env.hold(cc, fn, channel) env.cc(cc, 127, channel); fn(); env.cc(cc, 0, channel) end
   function env.set_mode(mode)
     for _ = 1, 3 do
-      if env.status():find(mode:upper() .. " mode", 1, true) then return end
+      if env.status():find("Pads: " .. mode:sub(1, 1):upper() .. mode:sub(2), 1, true) then return end
       env.press_encoder()
     end
     error("could not reach " .. mode .. " mode")

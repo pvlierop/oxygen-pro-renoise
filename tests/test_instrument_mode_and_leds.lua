@@ -160,10 +160,10 @@ return {
   { "the whole top row and bottom pad 4 send CC 0: they toggle the macros, nothing is folded", function(env)
     env.frame = 5
     env.cc(0, 127)
-    env.expect(env.status():find("instrument macros", 1, true), "status: " .. env.status())
+    env.expect(env.status():find("Sampler macros", 1, true), "status: " .. env.status())
     env.expect(env.upper_visible and env.right_visible and env.lower_visible, "no frame is folded")
     env.cc(0, 0)           -- release: nothing
-    env.expect(env.status():find("instrument macros", 1, true), "release changes nothing")
+    env.expect(env.status():find("Sampler macros", 1, true), "release changes nothing")
   end },
 
   { "the top row pads have no light of their own (no fold pad any more)", function(env, mock)
