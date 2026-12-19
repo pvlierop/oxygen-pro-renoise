@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RenoiseScriptingTool doc_version="0">
+  <ApiVersion>6.2</ApiVersion>
+  <Id>com.pvlierop.OxygenPro</Id>
+  <Version>0.76</Version>
+  <Author>pvlierop</Author>
+  <Name>Oxygen Pro</Name>
+  <Category>Midi Controllers</Category>
+  <Description>Unofficial control surface for the M-Audio Oxygen Pro series in Renoise. Tested only on the Oxygen Pro 49. Uses the keyboard's DAW mode (same protocol as Bitwig and Ableton, switched on automatically): faders, knobs, mixer buttons with LED feedback, transport, and pads for playing, editing and launching patterns, plus device control. Not affiliated with M-Audio or inMusic.</Description>
+</RenoiseScriptingTool>

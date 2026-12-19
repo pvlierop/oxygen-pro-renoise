@@ -1,0 +1,7 @@
+# written by the tool on the machine it runs on
+oxygen.log
+preferences.xml
+
+# build output
+dist/
+*.xrnx
