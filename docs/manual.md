@@ -38,6 +38,7 @@ software-controlled LEDs. You don't need to pick a DAW on the keyboard.
 - [Combinations that do not work](#combinations-that-do-not-work)
 - [Troubleshooting](#troubleshooting)
 - [Technical reference](#technical-reference)
+- [Code layout](#code-layout)
 - [Tests](#tests)
 
 ---
@@ -48,7 +49,8 @@ The tool lives in a folder named after its ID, in Renoise's `Scripts/Tools` fold
 
 ```
 ~/.config/Renoise/V3.5.4/Scripts/Tools/com.pvlierop.OxygenPro.xrnx/
-├── main.lua
+├── main.lua        (starts the tool: loads the parts in oxygen_pro/, menu entries)
+├── oxygen_pro/     (the parts of the tool, one file each; see Code layout below)
 ├── manifest.xml
 ├── README.md
 ├── LICENSE
@@ -66,8 +68,8 @@ You can also install the packaged file `com.pvlierop.OxygenPro_V<version>.xrnx`
 (made with `./build.sh`, or from the releases) by dragging it onto the Renoise window.
 
 Restart Renoise after installing or updating. The tool shows up under
-**Tools → Oxygen Pro**. Renoise only loads `main.lua`; the `tests` folder
-doesn't affect the tool.
+**Tools → Oxygen Pro**. Renoise loads `main.lua`, which loads the files in `oxygen_pro/`; the `tests`
+folder doesn't affect the tool.
 
 Make sure no **Duplex** configuration is running on the same port. Otherwise both
 tools react to the keyboard.
@@ -786,12 +788,37 @@ the keyboard ignores.
 
 ---
 
+## Code layout
+
+`main.lua` only loads the parts and adds the menu entries. Each part is a file in
+`oxygen_pro/` that returns the names the later parts need. They load in this order, and a
+part only uses earlier ones:
+
+| File | Contents |
+|---|---|
+| `constants` | port names, MIDI numbers, pad colours, startup SysEx |
+| `prefs`, `state` | saved settings, the tool's runtime state |
+| `util` | log, status line, song helpers |
+| `output` | output queue to the keyboard (`aseqsend` or Renoise MIDI) |
+| `scaling` | parameter scaling and the takeover modes |
+| `bank` | track bank and device helpers |
+| `led_basics` | button LEDs, pad colours |
+| `edit` | edit mode (pads and knobs) |
+| `pattern` | pattern mode |
+| `back_row` | the Back layer (devices) |
+| `led_update` | pad and Shift-layer LEDs |
+| `pads` | device pads, pad on/off, octave |
+| `handlers` | MIDI input: faders, knobs, buttons, encoder, transport |
+| `connection` | ports, connect, disconnect |
+| `main_loop` | idle work, timers, notifiers |
+| `settings_window` | the settings window |
+
 ## Tests
 
 The `tests/` folder checks the tool **outside Renoise**, without the keyboard. A
 mock (`tests/mock.lua`) imitates the parts of the Renoise API the tool uses (song,
 patterns, transport, window, theme, MIDI ports) and the keyboard's messages. Every
-test loads `main.lua` fresh, sends MIDI as the keyboard would, and checks what the
+test loads `main.lua` (and so the files in `oxygen_pro/`) fresh, sends MIDI as the keyboard would, and checks what the
 tool did to the song and which LEDs it sent.
 
 Run everything from a terminal:
@@ -802,8 +829,8 @@ tests/run.sh
 
 It runs three checks:
 
-1. **syntax** of `main.lua` (`luac5.1 -p`)
-2. **globals**: `main.lua` uses no global variables except Lua's and Renoise's (a
+1. **syntax** of `main.lua` and `oxygen_pro/*.lua` (`luac5.1 -p`)
+2. **globals**: these files use no global variables except Lua's and Renoise's (a
    forgotten `local` shows up here)
 3. **tests**: all `tests/test_*.lua`, with a summary such as *57 passed, 0 failed*.
    The exit code is 1 when something fails.

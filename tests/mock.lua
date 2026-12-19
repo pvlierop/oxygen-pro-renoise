@@ -416,6 +416,11 @@ function M.new(opts)
   os.time = function() return env.now end
   _G.print = function(...) env.logs[#env.logs + 1] = table.concat({ ... }, " ") end
 
+  -- like Renoise: modules are found in the tool folder, and every test loads them fresh
+  package.path = TOOL_DIR .. "/?.lua;" .. package.path
+  for name in pairs(package.loaded) do
+    if name:find("^oxygen_pro%.") then package.loaded[name] = nil end
+  end
   dofile(TOOL_DIR .. "/main.lua")
   env.prefs = prefs_doc
 

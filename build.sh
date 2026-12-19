@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Build the Renoise tool package: dist/<Id>_V<Version>.xrnx
-# An .xrnx file is a zip with manifest.xml and main.lua at its root. Tests,
+# An .xrnx file is a zip with manifest.xml and main.lua at its root, and the modules in oxygen_pro/. Tests,
 # the build script and machine-specific files (log, preferences) stay out.
 set -euo pipefail
 
@@ -19,6 +19,6 @@ tests/run.sh >/dev/null
 out="dist/${id}_V${version}.xrnx"
 mkdir -p dist
 rm -f "$out"
-zip -q "$out" main.lua manifest.xml README.md LICENSE CHANGELOG.md docs/manual.md
+zip -q "$out" main.lua oxygen_pro/*.lua manifest.xml README.md LICENSE CHANGELOG.md docs/manual.md
 echo "built $out"
 unzip -l "$out"

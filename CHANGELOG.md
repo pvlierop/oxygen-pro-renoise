@@ -5,6 +5,12 @@ are the `<Version>` in `manifest.xml`. Dates were not recorded.
 
 Versions 0.1 to 0.26 are summarised from notes and are less detailed.
 
+## 0.77
+
+- Internal: `main.lua` (3300 lines) is split into 17 files in `oxygen_pro/`, with
+  `main.lua` left to load them and add the menu entries. No change in behaviour. The checks
+  and the build cover all files. See *Code layout* in the manual.
+
 ## 0.76
 
 - Settings window: the Mac and Windows steps are now a short block of their own above the
