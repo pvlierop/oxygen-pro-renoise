@@ -11,6 +11,10 @@ local state = {
   bank = 0,               -- offset into the bankable track list (0, 8, 16, ...)
   button_mode = "rec",    -- the keyboard starts in rec mode (as in Bitwig)
   knob_mode = "device",   -- ... and in device knob mode
+  sampler_tab_before = false, -- a Sampler tab showed at the last idle tick (automatic macros)
+  mixer_detached = nil,   -- last seen, for the log
+  editor_detached = nil,
+  macros_on = false,      -- knobs = the 8 instrument macros (toggle; only while a Sampler tab shows)
   param_page = 0,         -- device mode: offset of the first parameter (0, 8, ...)
   param_device = nil,     -- device mode: "track:device" the page belongs to
   shift = false,

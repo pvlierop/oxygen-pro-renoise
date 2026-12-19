@@ -91,114 +91,85 @@ return {
     env.expect(env.led(mock.BOTTOM[1], 3) == nil, "DAW layer not painted while unlocked")
   end },
 
-  { "locked DAW pads in edit mode: knob mode pads solid, pad 4 blinks red", function(env, mock)
+  { "locked DAW pads in edit mode: knob mode pads solid, top pad 4 blinks red", function(env, mock)
     local C = mock.COLOUR
     env.cc(105, 127, 13)   -- lock the DAW pads
     env.tick()
     env.expect(env.led(37, 3) == C.blue + C.blink, "instrument mode: the active knob mode (Device) blinks")
-    env.expect(env.led(39, 3) == C.red, "instrument mode: pad 4 red")
+    env.expect(env.led(43, 3) == C.red, "instrument mode: top pad 4 red, solid")
     env.set_mode("edit")
     env.tick()
     env.expect(env.led(36, 3) == C.cyan, "edit mode: Pan lit, solid")
     env.expect(env.led(37, 3) == C.blue, "edit mode: Device lit, solid (no blinking mode)")
     env.expect(env.led(38, 3) == C.magenta, "edit mode: Sends lit, solid")
-    env.expect(env.led(39, 3) == C.red + C.blink, "edit mode: pad 4 blinks red")
+    env.expect(env.led(43, 3) == C.red + C.blink, "edit mode: top pad 4 blinks red")
     env.cc(85, 127, 16)    -- pick Pan in edit mode: still no blinking knob mode
     env.tick()
-    env.expect(env.led(36, 3) == C.cyan and env.led(39, 3) == C.red + C.blink, "Pan chosen: still solid, pad 4 blinks red")
+    env.expect(env.led(36, 3) == C.cyan and env.led(43, 3) == C.red + C.blink, "Pan chosen: still solid, top pad 4 blinks red")
     env.set_mode("pattern")
     env.tick()
-    env.expect(env.led(39, 3) == C.red, "pattern mode: pad 4 solid red again")
+    env.expect(env.led(43, 3) == C.red, "pattern mode: top pad 4 solid red again")
     env.expect(env.led(36, 3) == C.cyan + C.blink, "pattern mode: the active knob mode (Pan) blinks again")
   end },
 
-  { "locked DAW pads: the Sampler light (top pad 4) is solid green, blinking when the knobs are the macros", function(env, mock)
+  { "locked DAW pads: the Sampler light (bottom pad 4) is solid green, blinking when the macros are on", function(env, mock)
     local C = mock.COLOUR
     env.cc(105, 127, 13)   -- lock the DAW pads
     env.frame = 1
     env.tick()
-    env.expect(env.led(43, 3) == C.green, "Pattern Editor: Sampler light solid green")
+    env.expect(env.led(39, 3) == C.green, "Pattern Editor: Sampler light solid green")
     env.expect(env.led(37, 3) == C.blue + C.blink, "the knob mode Device is the active one")
-    env.expect(env.led(39, 3) == C.red, "pad 4 red, solid")
-    env.frame = 5          -- the Sampler tab: the knobs are the macros
+    env.expect(env.led(43, 3) == C.red, "top pad 4 red, solid")
+    env.frame = 5          -- a Sampler tab: the macros switch on by themselves
     env.tick()
-    env.expect(env.led(43, 3) == C.green + C.blink, "Sampler tab: the Sampler light blinks")
+    env.expect(env.led(39, 3) == C.green + C.blink, "Sampler tab: the Sampler light blinks (automatic)")
+    env.cc(0, 127)         -- toggle off
+    env.tick()
+    env.expect(env.led(39, 3) == C.green, "toggled off: solid")
+    env.expect(env.led(37, 3) == C.blue + C.blink, "Device blinks again")
+    env.cc(0, 127)         -- on
+    env.tick()
+    env.expect(env.led(39, 3) == C.green + C.blink, "macros on: the Sampler light blinks")
     env.expect(env.led(36, 3) == C.cyan and env.led(37, 3) == C.blue and env.led(38, 3) == C.magenta,
       "the knob mode pads are solid (the knobs are not in a knob mode)")
     env.frame = 3          -- any instrument editor tab
     env.tick()
-    env.expect(env.led(43, 3) == C.green + C.blink, "Phrases tab: still blinking")
-    env.frame = 2          -- the Mixer
+    env.expect(env.led(39, 3) == C.green + C.blink, "Phrases tab: still blinking")
+    env.frame = 2          -- the Mixer: the macros switch off
     env.tick()
-    env.expect(env.led(43, 3) == C.green, "Mixer: solid again")
+    env.expect(env.led(39, 3) == C.green, "Mixer: solid again")
     env.expect(env.led(37, 3) == C.blue + C.blink, "and the knob mode blinks again")
   end },
 
-  { "only one light blinks: edit mode and the Sampler tab", function(env, mock)
+  { "only one light blinks: edit mode and the macros", function(env, mock)
     local C = mock.COLOUR
     env.cc(105, 127, 13)
     env.set_mode("edit")
     env.frame = 1
     env.tick()
-    env.expect(env.led(39, 3) == C.red + C.blink, "edit mode, Pattern Editor: pad 4 blinks")
-    env.expect(env.led(43, 3) == C.green, "Sampler light solid")
-    env.frame = 5          -- the macros win over edit mode
+    env.expect(env.led(43, 3) == C.red + C.blink, "edit mode, Pattern Editor: top pad 4 blinks")
+    env.expect(env.led(39, 3) == C.green, "Sampler light solid")
+    env.frame = 5          -- a Sampler tab, macros on: they win over edit mode
+    env.cc(0, 127)
     env.tick()
-    env.expect(env.led(43, 3) == C.green + C.blink, "edit mode + Sampler tab: the Sampler light blinks")
-    env.expect(env.led(39, 3) == C.red, "and pad 4 does not: the knobs are not editing the pattern")
+    env.expect(env.led(39, 3) == C.green + C.blink, "edit mode + macros: the Sampler light blinks")
+    env.expect(env.led(43, 3) == C.red, "and top pad 4 does not: the knobs are not editing the pattern")
     env.expect(env.led(37, 3) == C.blue, "knob mode pads solid")
   end },
 
-  { "pad 4 in edit mode is only a light: it still folds like the top row", function(env, mock)
-    env.set_mode("edit")
+  { "the whole top row and bottom pad 4 send CC 0: they toggle the macros, nothing is folded", function(env)
+    env.frame = 5
     env.cc(0, 127)
-    env.expect(not env.upper_visible and not env.right_visible, "CC 0 folds, as on the top row")
+    env.expect(env.status():find("instrument macros", 1, true), "status: " .. env.status())
+    env.expect(env.upper_visible and env.right_visible and env.lower_visible, "no frame is folded")
+    env.cc(0, 0)           -- release: nothing
+    env.expect(env.status():find("instrument macros", 1, true), "release changes nothing")
   end },
 
-  { "DAW pads (CC 0) fold the upper and right frame, press again unfolds", function(env)
-    env.cc(0, 127)
-    env.expect(not env.upper_visible and not env.right_visible, "upper and right frame hidden")
-    env.expect(env.lower_visible, "lower frame (DSP chain) stays")
-    env.expect(env.status():find("folded", 1, true), "status says folded")
-    env.cc(0, 0)   -- release: nothing
-    env.expect(not env.upper_visible, "release changes nothing")
-    env.cc(0, 127)
-    env.expect(env.upper_visible and env.right_visible, "both frames back")
-    env.expect(env.status():find("unfolded", 1, true), "status says unfolded")
-  end },
-
-  { "unfolding restores what was visible before (a frame you had hidden stays hidden)", function(env)
-    env.right_visible = false   -- hidden by the user
-    env.cc(0, 127)
-    env.expect(not env.upper_visible and not env.right_visible, "folded")
-    env.cc(0, 127)
-    env.expect(env.upper_visible and not env.right_visible, "upper back, right still hidden")
-  end },
-
-  { "fold works in every pad mode and keeps the view", function(env)
-    for _, mode in ipairs({ "edit", "pattern" }) do
-      env.set_mode(mode)
-      local frame = env.frame
-      env.upper_visible, env.right_visible = true, true
-      env.cc(0, 127)
-      env.expect(not env.upper_visible and env.frame == frame, mode .. " mode: folded, view unchanged")
-      env.cc(0, 127)
-    end
-  end },
-
-  { "fold pad light: yellow when unfolded, blinking when folded; follows the mouse", function(env, mock)
-    local C = mock.COLOUR
-    env.cc(105, 127, 13)   -- lock the DAW pads
+  { "the top row pads have no light of their own (no fold pad any more)", function(env, mock)
+    env.cc(105, 127, 13)
     env.tick()
-    env.expect(env.led(50, 3) == C.yellow, "top pad 7: yellow (unfolded)")
-    env.expect(env.led(39, 3) == C.red, "bottom pad 4 is red (only a light)")
-    env.cc(0, 127); env.tick()
-    env.expect(env.led(50, 3) == C.yellow + C.blink, "folded: blinks")
-    env.upper_visible = true   -- the user shows the upper frame with the mouse
-    env.tick()
-    env.expect(env.led(50, 3) == C.yellow, "not folded any more: solid again")
-    env.cc(0, 127)
-    env.expect(not env.upper_visible and not env.right_visible, "next press folds again")
+    env.expect(env.led(50, 3) == mock.COLOUR.off or env.led(50, 3) == 0, "top pad 7 is dark")
   end },
 
   { "Back + pads: devices on top (selected orange), pages on the bottom (current page blue)", function(env, mock)

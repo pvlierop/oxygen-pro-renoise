@@ -144,17 +144,17 @@ return {
     env.expect(devices[2].active_preset == 1 and env.status():find("first preset", 1, true), "stops at the first")
   end },
 
-  { "presets: devices without presets and no device selected say so", function(env, mock)
+  { "presets: with nothing selected the first effect is taken; devices without presets say so", function(env, mock)
     setup(env)
     env.song.selected_track_device_index = 0
     env.turn(1)
-    env.expect(env.status():find("no device selected", 1, true), "no device")
+    env.expect(env.song.selected_track_device_index == 2, "the first effect (device 2) was selected")
     env.pad(mock.TOP[3])
     env.turn(1)
     env.expect(env.status():find("no presets", 1, true), "no presets")
   end },
 
-  { "the bottom row is dark in the instrument editor", function(env, mock)
+  { "the bottom row is dark while the knobs are the macros", function(env, mock)
     local C = mock.COLOUR
     local params = {}
     for i = 1, 20 do params[i] = { name = "p" .. i, value = 0, value_min = 0, value_max = 1 } end
@@ -167,13 +167,34 @@ return {
     env.expect(env.status():find("parameters 9-16", 1, true), "Device mode: page 2 selected")
     env.pad(mock.BOTTOM[1])
     env.cc(104, 0)
-    env.frame = 5                          -- instrument editor: the knobs are macros
+    env.frame = 5                          -- a Sampler tab, macros on: the knobs are macros
+    env.cc(0, 127)
     env.cc(104, 127)
     env.tick()
     for n = 1, 8 do env.expect(env.led(mock.BOTTOM[n]) == C.off, "pad " .. n .. " dark") end
     env.pad(mock.BOTTOM[2])
     env.expect(env.status():find("follows the knob mode", 1, true), "status explains")
     env.expect(not env.status():find("parameters 9-16", 1, true), "page not changed")
+  end },
+
+  { "the Back layer works in the Sampler tabs too: top row, bottom row pages", function(env, mock)
+    local C = mock.COLOUR
+    local params = {}
+    for i = 1, 20 do params[i] = { name = "p" .. i, value = 0, value_min = 0, value_max = 1 } end
+    local devices = setup(env)
+    for _, d in ipairs(devices) do d.parameters = params end
+    env.song.selected_track_device_index = 1
+    env.frame = 5                          -- a Sampler tab: macros on by themselves
+    env.tick()
+    env.cc(0, 127)                         -- toggle them off
+    env.cc(104, 127)
+    env.tick()
+    env.expect(env.led(mock.TOP[1]) ~= C.off, "top pad 1 lit")
+    env.expect(env.led(mock.BOTTOM[1]) ~= C.off, "bottom row lit in Device mode")
+    env.pad(mock.TOP[3])
+    env.expect(env.song.selected_track_device_index == 3, "device 3 selected")
+    env.pad(mock.BOTTOM[2])
+    env.expect(env.status():find("parameters 9-16", 1, true), "page 2")
   end },
 
   { "the top row works in every knob mode (also edit mode)", function(env, mock)

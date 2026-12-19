@@ -70,7 +70,7 @@ the tool starts in instrument mode):
                           the two devices swap places
               bottom row  follows the knob mode, selected pad in the mode
                           colour (Pan cyan, Device blue, Sends magenta),
-                          others white; dark in the instrument editor.
+                          others white; dark while the knobs are the macros.
                           Edit mode: column setup of the selected track
                           (volume / panning / delay / local FX column on or
                           off, note and effect columns fewer / more).
@@ -91,11 +91,15 @@ Button modes:
   off     buttons do nothing; LEDs off
 
 Knob modes (all with soft takeover, the knobs are absolute):
-  (instrument editor showing: the 8 instrument macros, in every mode)
+  macros  the 8 instrument macros: automatic while a Sampler tab shows
+          (editor attached); with a detached instrument editor, and inside
+          a tab, a Shift layer pad (CC 0: top row or bottom pad 4) toggles
+          them. Pan / Device / Sends switch them off. Wins over edit mode.
   volume  post-FX volume of the 8 tracks in the bank
   pan     post-FX panning of the 8 tracks in the bank
   sends   "Amount" of the first send device on each of the 8 tracks
-  device  parameters 1-8 of the selected device in the DSP chain;
+  device  parameters 1-8 of the selected device in the DSP chain (the first
+          effect is selected when none is);
           Back + bottom pads = parameter page
 
 Encoder (CC 103, ch 1, >64 = right, <64 = left; push = CC 102):

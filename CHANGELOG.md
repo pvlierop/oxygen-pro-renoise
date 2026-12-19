@@ -5,6 +5,38 @@ are the `<Version>` in `manifest.xml`. Dates were not recorded.
 
 Versions 0.1 to 0.26 are summarised from notes and are less detailed.
 
+## 0.79
+
+- **Sampler macros: automatic or toggle.** With the instrument editor **attached**, the
+  knobs become the 8 instrument macros by themselves when a Sampler tab appears, and go
+  back when you leave the tabs. With the editor **detached** (its own window) a press on a
+  Shift layer pad that sends CC 0 (the top row or bottom pad 4) switches them on and off,
+  from any view. The pad also works inside an attached tab (it switches the automatic
+  macros off and on). Pan, Device and Sends switch the macros off. The mixer being attached
+  or detached makes no difference.
+- `oxygen.log` shows when the mixer or the instrument editor is detached or attached.
+- The **fold frames** function and its yellow light on top pad 7 are removed (the same CC 0
+  now toggles the macros).
+- Lights swapped: **top pad 4** is red and blinks in edit mode, **bottom pad 4** is green
+  and blinks while the macros are on.
+- **Pan, Sends and Device never change the view any more.** The checkbox *Pan / Sends:
+  stay in the Pattern Editor* from 0.78 is removed. Entering edit mode or pattern mode
+  still shows the Pattern Editor.
+- **Device mode selects the first effect** when no device is selected, so the knobs, the page
+  pads and Back + turn work the first time. (The track's Mixer device is first in the chain,
+  so the first effect is device 2; without effects the Mixer device is used.) Before, nothing
+  happened and there was no message.
+- Known: in a Sampler tab the Device knobs still change the selected device, also when its
+  parameters aren't on screen (mixer attached). The manual warns about it; the macro
+  toggle avoids it. The Back layer works in the Sampler tabs as before.
+- Tests rewritten and added.
+
+## 0.78
+
+- New setting **Pan / Sends: stay in the Pattern Editor**. On: pressing Pan or Sends in the
+  Pattern Editor no longer jumps to the Mixer (pan and sends show in the track's device
+  lane). From other views it still goes to the Mixer. Off by default. Tests added.
+
 ## 0.77
 
 - Internal: `main.lua` (3300 lines) is split into 17 files in `oxygen_pro/`, with

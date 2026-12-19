@@ -17,8 +17,9 @@ play notes, edit the pattern or launch patterns, plus device control.
 
 - **Mixer**: 8 faders and a master fader, with the buttons in Rec, Select, Mute and
   Solo mode, and LEDs that follow the song.
-- **Knobs**: Pan, Device and Sends modes, with a choice of takeover mode (no jumps). In the instrument
-  editor the knobs are the 8 instrument macros.
+- **Knobs**: Pan, Device and Sends modes, with a choice of takeover mode (no jumps). In a Sampler tab
+  the knobs become the 8 instrument macros by themselves; for a detached instrument editor a
+  pad in the Shift layer toggles them.
 - **Pads, three modes** (encoder press cycles them):
   - **Instrument**: play the selected instrument, pads in the colour of the track.
   - **Edit**: pattern editing at the cursor (note-off, delete, insert and delete line,
@@ -30,7 +31,7 @@ play notes, edit the pattern or launch patterns, plus device control.
   devices, presets, and a bottom row that follows the knob mode (pages, a pan bar,
   a send level bar, or the column setup in edit mode).
 - **Shift layer** (the locked DAW pads): coloured knob mode pads, lights that show what
-  the knobs do, and a fold for the upper and right frame.
+  the knobs do, and the toggle for the instrument macros.
 - The whole thing switches the keyboard into DAW mode by itself: no DAW selection on
   the keyboard is needed.
 

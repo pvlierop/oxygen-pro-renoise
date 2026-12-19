@@ -8,6 +8,7 @@ local M_output = require("oxygen_pro.output")
 local M_bank = require("oxygen_pro.bank")
 local M_led_update = require("oxygen_pro.led_update")
 local M_pads = require("oxygen_pro.pads")
+local M_back_row = require("oxygen_pro.back_row")
 local M_connection = require("oxygen_pro.connection")
 
 local CONNECT_RETRY_SECONDS = M_constants.CONNECT_RETRY_SECONDS
@@ -18,6 +19,7 @@ local drain_output, refill_output_budget = M_output.drain_output, M_output.refil
 local follow_selection, set_bank = M_bank.follow_selection, M_bank.set_bank
 local update_leds = M_led_update.update_leds
 local release_sounding_notes = M_pads.release_sounding_notes
+local sync_macros = M_back_row.sync_macros
 local connect, is_connected, request_reconnect = M_connection.connect, M_connection.is_connected, M_connection.request_reconnect
 
 --------------------------------------------------------------------------------
@@ -46,6 +48,7 @@ local function on_idle_work()
     if state.bank > max_bank(list) then
       set_bank(list, max_bank(list))
     end
+    sync_macros()
     follow_selection(song, list)
     update_leds(song, list)
   end)

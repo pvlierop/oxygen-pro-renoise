@@ -17,7 +17,7 @@ local prefs = M_prefs.prefs
 local state = M_state.state
 local current_song, log, status = M_util.current_song, M_util.log, M_util.status
 local forward = M_output.forward
-local select_device = M_bank.select_device
+local select_device, ensure_selected_device = M_bank.select_device, M_bank.ensure_selected_device
 local pad_out_note = M_led_basics.pad_out_note
 local note_name, run_edit_pad = M_edit.note_name, M_edit.run_edit_pad
 local pattern_pad = M_pattern.pattern_pad
@@ -145,9 +145,9 @@ end
 -- Presets of the selected device. From "no preset" the first turn selects
 -- preset 1; at the first / last preset nothing happens.
 function step_preset(song, direction)
-  local device = song.selected_track_device
+  local device = ensure_selected_device(song)
   if not device then
-    status("no device selected")
+    status("no device on this track")
     return
   end
   local presets = device.presets or {}

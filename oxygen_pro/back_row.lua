@@ -10,15 +10,84 @@ local BANK_SIZE, PAD_BLUE, PAD_CYAN, PAD_GREEN = M_constants.BANK_SIZE, M_consta
 local PAD_MAGENTA, PAD_OFF, PAD_ORANGE, PAD_ROSE = M_constants.PAD_MAGENTA, M_constants.PAD_OFF, M_constants.PAD_ORANGE, M_constants.PAD_ROSE
 local PAD_WHITE = M_constants.PAD_WHITE
 local state = M_state.state
-local status = M_util.status
+local status, log = M_util.status, M_util.log
 local LINEAR_SCALE = M_scaling.LINEAR_SCALE
 local select_param_page, send_amount, sync_param_page = M_bank.select_param_page, M_bank.send_amount, M_bank.sync_param_page
 
 -- The instrument editor (Sampler tab: Phrases, Keyzones, Waveform,
--- Modulation, Effects) is showing: there the knobs are the instrument macros.
+-- Modulation, Effects) is showing.
 local function instrument_editor_showing()
   local ok, frame = pcall(function() return renoise.app().window.active_middle_frame end)
   return ok and frame >= 3 and frame <= 7
+end
+
+-- The instrument editor is a separate window (detached) in its own right
+local function instrument_editor_detached()
+  local ok, detached = pcall(function() return renoise.app().window.instrument_editor_is_detached end)
+  return ok and detached == true
+end
+
+local function mixer_detached()
+  local ok, detached = pcall(function() return renoise.app().window.mixer_view_is_detached end)
+  return ok and detached == true
+end
+
+-- The instrument editor is on screen: a Sampler tab in the main window (attached),
+-- or its own window (detached)
+local function sampler_visible()
+  return instrument_editor_showing() or instrument_editor_detached()
+end
+
+-- The knobs are the instrument macros: only while they are switched on (toggle in
+-- the Shift layer, or the automatic setting) AND the instrument editor is on screen.
+local function macros_active()
+  return state.macros_on and sampler_visible()
+end
+
+-- Shift layer pad (CC 0): knobs <-> instrument macros. Only with the instrument
+-- editor on screen.
+local function toggle_macros()
+  if state.macros_on then
+    state.macros_on = false
+    state.takeover = {}   -- the knobs change function: fresh takeover
+    status("knobs: " .. state.knob_mode)
+  elseif sampler_visible() then
+    state.macros_on = true
+    state.takeover = {}
+    status("knobs: instrument macros")
+  else
+    status("open a Sampler tab first")
+  end
+end
+
+-- Called on every idle tick.
+--  * Off when the instrument editor is no longer on screen (a Sampler tab left by
+--    the encoder, the mouse, edit mode...): the knobs go back to the mode they had.
+--  * Attached editor: on when a Sampler tab appears (automatic). The toggle still
+--    works inside the tab; it stays as you set it until you leave the tabs. A detached
+--    editor is always on screen, so there the toggle is the only way.
+--  * Logs when the mixer or the instrument editor is detached or attached.
+local function sync_macros()
+  local tab = instrument_editor_showing()
+  local detached = instrument_editor_detached()
+  if state.macros_on and not (tab or detached) then
+    state.macros_on = false
+    state.takeover = {}
+    status("knobs: " .. state.knob_mode)
+  end
+  if not detached and tab and not state.sampler_tab_before and not state.macros_on then
+    state.macros_on = true
+    state.takeover = {}
+    status("knobs: instrument macros (automatic)")
+  end
+  state.sampler_tab_before = tab
+
+  local mixer = mixer_detached()
+  if state.mixer_detached ~= mixer or state.editor_detached ~= detached then
+    log(("mixer %s, instrument editor %s"):format(
+      mixer and "detached" or "attached", detached and "detached" or "attached"))
+    state.mixer_detached, state.editor_detached = mixer, detached
+  end
 end
 
 -- Colour of each knob mode, the same as on the locked DAW pads (Shift layer)
@@ -26,8 +95,8 @@ local MODE_COLOUR = { pan = PAD_CYAN, device = PAD_BLUE, sends = PAD_MAGENTA }
 
 -- Bottom row of the Back layer: what you can do next in the current knob
 -- mode, in the colour of that mode, so you see the mode the moment you press
--- Back. The row follows the knobs: it is dark in the instrument editor (the
--- knobs are the macros). In edit mode (the knobs edit the pattern) it is the
+-- Back. The row follows the knobs: it is dark while the knobs are the macros.
+-- In edit mode (the knobs edit the pattern) it is the
 -- column setup of the selected track instead, see below.
 --   Device  parameter pages of the selected device
 --   Pan     pan of the selected track as a bar from the centre: left 100%,
@@ -49,7 +118,7 @@ do
   local TURN_STEP = 0.02     -- Back + encoder turn: 2% of the range per click
 
   local function row_mode()
-    if state.pad_mode == "edit" or instrument_editor_showing() then return nil end
+    if state.pad_mode == "edit" or macros_active() then return nil end
     local mode = state.knob_mode
     if mode == "device" or mode == "pan" or mode == "sends" then return mode end
     return nil
@@ -225,4 +294,8 @@ return {
   back_row_press = back_row_press,
   back_row_turn = back_row_turn,
   instrument_editor_showing = instrument_editor_showing,
+  macros_active = macros_active,
+  sampler_visible = sampler_visible,
+  toggle_macros = toggle_macros,
+  sync_macros = sync_macros,
 }

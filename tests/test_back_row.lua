@@ -238,7 +238,7 @@ return {
     env.expect(env.status():find("no send device", 1, true), "status explains")
   end },
 
-  { "Back + turn is for presets in Device mode, edit mode and the instrument editor", function(env, mock)
+  { "Back + turn is for presets in Device mode, edit mode and the Sampler tabs", function(env, mock)
     local devices = { { display_name = "Filter", device_path = "x/Filter", is_active = true,
       parameters = {}, presets = { "A", "B" }, active_preset = 0 } }
     env.tracks[1].devices = devices
@@ -255,10 +255,16 @@ return {
     env.expect(near(env.tracks[1].postfx_panning.value, 0.5), "pan untouched")
     env.cc(104, 0)
     env.set_mode("pattern"); env.set_mode("instrument")
-    env.frame = 5                        -- instrument editor: the knobs are the macros
+    env.frame = 5                        -- a Sampler tab, macros off: Device mode works as everywhere
+    env.cc(DEVICE, 127, 16)
     env.cc(104, 127)
     env.turn(-1); env.fire_timers()
-    env.expect(devices[1].active_preset == 1, "instrument editor (knob mode Pan): presets")
+    env.expect(devices[1].active_preset == 1, "Sampler tab, Device mode: presets")
+    env.cc(104, 0)
+    env.cc(0, 127)                       -- macros on
+    env.cc(104, 127)
+    env.turn(1); env.fire_timers()
+    env.expect(devices[1].active_preset == 2, "Sampler tab, macros on: presets")
   end },
 
   { "the row follows the knob mode: Device pages come back", function(env, mock)

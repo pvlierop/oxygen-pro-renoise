@@ -277,21 +277,19 @@ You choose the knob mode on the keyboard with **Shift + pad**. The status bar sh
 it, for example *knobs: pan*. The tool starts in **device** mode. All knobs follow the
 [takeover mode](#takeover-mode).
 
-Choosing a knob mode also shows the view where you see what the knobs do:
+Choosing a knob mode never changes the view. Pan, Device and Sends are general
+functions; the view (the Mixer, the DSP lane) is only something you look at. Turn the
+encoder to switch views.
 
-| Pressed | View |
-|---|---|
-| **Pan**, **Sends** | the **Mixer** (also when you press the same mode again) |
-| **Device** | from the instrument editor: the **Pattern Editor**, where the DSP lane shows. From any other view: stays. |
-
-In **edit mode** the view doesn't change: there the knobs edit the pattern, so the
-Pattern Editor stays.
+The knobs are not in a knob mode in two cases: in **edit mode** they edit the pattern,
+and while the **Sampler macros** are on they are the instrument macros. Choosing a
+knob mode (Pan, Device or Sends) switches the macros off.
 
 | Mode | Knobs 1–8 control |
 |---|---|
-| **Instrument editor showing** (Sampler tab: Phrases, Keyzones, Waveform, Modulation, Effects) | the selected instrument's **8 macros**: the row of knobs at the top of that screen, knob 1 = macro 1 … knob 8 = macro 8. Works in every pad mode, with pick-up; the status bar shows the macro's name and value, e.g. *click from: 25.0*. Turn the encoder to the Sampler to get there. |
+| **Sampler macros** (automatic or toggle, see below) | the selected instrument's **8 macros**: the row of knobs at the top of the instrument editor, knob 1 = macro 1 … knob 8 = macro 8. With pick-up; the status bar shows the macro's name and value, e.g. *click from: 25.0*. They win over edit mode. |
 | **Edit mode** (encoder press) | the note column at the cursor, whatever the knob mode. See [Edit mode](#edit-mode-pattern-editing). |
-| **Device** | parameters of the selected device in the track's DSP chain, 8 per page. Change the page with **Back + bottom pads**. |
+| **Device** | parameters of the selected device in the track's DSP chain, 8 per page. Change the page with **Back + bottom pads**. When no device is selected (a track you haven't looked at), the tool selects the **first effect** when you press Device, twist a knob, pick a page or use Back + turn. A track's first device is its Mixer device, so the first effect is the second one; with no effect the Mixer device is used. |
 | **Volume** | volume of the 8 tracks in the bank |
 | **Pan** | panning of the 8 tracks in the bank |
 | **Sends** | *Amount* of the first send device on each of the 8 tracks |
@@ -507,12 +505,50 @@ have several pages; **<< / >>** flip between them (see below).
   while you choose; once a pattern on that page plays, they follow again.
   Entering pattern mode shows the playing pattern's page.
 
+#### Sampler macros (automatic or toggle)
+
+Whether the knobs are the 8 **instrument macros** depends on where the instrument editor
+is. The mixer doesn't matter.
+
+| Instrument editor | Macros |
+|---|---|
+| **attached** (a Sampler tab in the main window: Phrases, Keyzones, Sampler, Modulation, Effects) | **automatic**: they switch on when a Sampler tab appears, and off when you leave the tabs (encoder, mouse, or entering edit mode or pattern mode) |
+| **detached** (its own window) | **toggle** only: the window is always open, so there is no moment of going into it |
+
+The **toggle** is a press on one of the **Shift layer** pads that send CC 0 (all 8 pads of
+the top row and bottom pad 4, see [Shift pads](#shift-pads-daw-pads)). It switches the
+knobs between their normal mode and the macros.
+
+- Inside an attached Sampler tab the toggle switches the automatic macros off, and on
+  again. That choice stays until you leave the tabs.
+- Pressing **Pan, Device or Sends** switches the macros off and sets that mode. They don't
+  come back until you leave and re-enter a Sampler tab.
+- With the editor **detached** the toggle works from any view, and the macros stay on
+  until you toggle them off, press Pan, Device or Sends, or attach the editor again
+  without a Sampler tab showing.
+- With no instrument editor on screen, the toggle does nothing; the status bar says
+  *open a Sampler tab first*.
+- The **bottom pad 4** light of the Shift layer blinks green while the macros are on.
+
+Automatic also keeps you from twisting parameters you can't see: with the mixer attached,
+a Sampler tab hides the mixer and the DSP lane, so Pan, Device and Sends would change
+things off screen.
+
+The tool writes a line to `oxygen.log` when the mixer or the instrument editor is
+detached or attached (and the state at start), for example
+*mixer detached, instrument editor attached*.
+
+The Back layer works in the Sampler tabs as everywhere. Note that in Device mode the knobs
+change the selected device of the track even when you can't see its parameters in that
+tab, so be careful there. Switch the macros on to be sure the knobs only touch the
+instrument.
+
 #### With Back held: device control
 
 | Pads | Action | LED |
 |---|---|---|
 | **Top row** 1–8 | select device 1–8 in the selected track's DSP chain | **orange = selected** (blinking orange ↔ red when it is bypassed), white = the other devices, red = a bypassed device that isn't selected, off = no device |
-| **Bottom row** 1–8 | **follows the knob mode**, see below. In **edit mode** (the knobs edit the pattern) it is the **column setup** of the selected track instead. Dark in the instrument editor (the knobs are the macros). | lit pads in the colour of the mode (the selected page, or the bar), the others white |
+| **Bottom row** 1–8 | **follows the knob mode**, see below. In **edit mode** (the knobs edit the pattern) it is the **column setup** of the selected track instead. Dark while the knobs are the macros. | lit pads in the colour of the mode (the selected page, or the bar), the others white |
 
 While Back is held, the pads don't play notes. A note that was already sounding
 still gets its note-off.
@@ -566,7 +602,7 @@ don't need the mouse for it:
 | **Tap** a device pad | select the device |
 | **Double tap** (same pad again within 0.3 s) | **bypass on / off**. The first tap selects at once; nothing waits. The bypass happens when you **let go** of the second press, and only if it was a short press: if you hold that pad and tap another one, it's a swap, not a bypass. A bypassed device is red (orange ↔ red blinking while it is selected). |
 | **Hold one pad and tap another** | the two devices **swap places**: the held one and the one you tap. All other devices stay where they are, and the held device keeps the selection (so it follows to its new pad). The first device (the track's Mixer device) always stays first, and nothing swaps with a pad that has no device. |
-| **Back + encoder turn** | depends on the knob mode, like the bottom row. **Device mode: previous / next preset** of the selected device. The status bar shows the name, e.g. *Filter: preset 2/3  Bright*. From "no preset" the first turn selects preset 1; at the first / last preset nothing happens. Devices without presets say *no presets*. **Pan mode: pans the selected track** (it stops at the centre when you cross it). **Sends mode: the send amount** of the selected track. Both take 2 % per click, more when you turn faster (see *Turning speed* below). The bar on the bottom row follows. In edit mode and the instrument editor Back + turn is for the presets. |
+| **Back + encoder turn** | depends on the knob mode, like the bottom row. **Device mode: previous / next preset** of the selected device. The status bar shows the name, e.g. *Filter: preset 2/3  Bright*. From "no preset" the first turn selects preset 1; at the first / last preset nothing happens. Devices without presets say *no presets*. **Pan mode: pans the selected track** (it stops at the centre when you cross it). **Sends mode: the send amount** of the selected track. Both take 2 % per click, more when you turn faster (see *Turning speed* below). The bar on the bottom row follows. In edit mode and with the macros on, Back + turn is for the presets. |
 
 The buttons right of the pads don't work with Back: the keyboard keeps Back + those
 buttons for itself.
@@ -582,8 +618,7 @@ second), because the keyboard's own blink always goes to white.
 | **Hold** + encoder turn | follows the knob mode (see the bottom row): **Device** = previous / next preset of the selected device; **Pan** = pans the selected track; **Sends** = the send amount of the selected track |
 
 Back has no tap function: pressing it alone does nothing, and it never changes the
-view. (An earlier version jumped to the Sampler, which hid the device chain.) To get
-to the Sampler, turn the encoder through the views.
+view. To get to the Sampler, turn the encoder through the views.
 
 ### Shift pads (DAW pads)
 
@@ -592,10 +627,10 @@ locks this layout ("lock DAW pads"), so you don't have to hold Shift.
 
 | Pad (bottom row, left → right) | Sends | Action in Renoise | Colour |
 |---|---|---|---|
-| 1 **Pan** | CC 85, ch 16 | knob mode pan, shows the Mixer | cyan |
-| 2 **Device** | CC 86, ch 16 | knob mode device (from the instrument editor: Pattern Editor) | blue |
-| 3 **Sends** | CC 87, ch 16 | knob mode sends (the *Amount* of the first `#Send` device on each track), shows the Mixer | magenta |
-| 4 *(no label)* | CC 0, ch 1 (127 on press) | shares its message with the whole top row: **fold / unfold frames** (see below). Pad 4 itself is only a light. | red |
+| 1 **Pan** | CC 85, ch 16 | knob mode pan | cyan |
+| 2 **Device** | CC 86, ch 16 | knob mode device | blue |
+| 3 **Sends** | CC 87, ch 16 | knob mode sends (the *Amount* of the first `#Send` device on each track) | magenta |
+| 4 *(no label)* | CC 0, ch 1 (127 on press) | shares its message with the whole top row: **Sampler macros on / off** (see [Sampler macros](#sampler-macros-automatic-or-toggle)). With the instrument editor on screen. | green |
 | 5 **Save** | keystroke **Ctrl + S** | Save Song | white |
 | 6 **Quantize** | keystroke **Ctrl + U** | Renoise default: *Deselect*. Optional: in Preferences → Keys, assign **"Toggle Record Quantized"** to Ctrl + U. | chartreuse |
 | 7 **View** | keystroke **Tab** | next track / column. In Ableton, Tab switches Session ⇄ Arrangement. In Renoise the encoder already covers the views, so Tab stays as it is. | white |
@@ -604,40 +639,24 @@ locks this layout ("lock DAW pads"), so you don't have to hold Shift.
 The **active knob mode** (Pan, Device or Sends) **blinks**.
 
 **What the knobs do right now** is shown by exactly one blinking light. Besides the
-three knob mode pads there are two lights that only show a state:
+three knob mode pads there are two lights:
 
 | Light | Blinks when |
 |---|---|
-| **Top pad 4** (green, above the red pad) | the knobs are the **instrument macros**: the Sampler tab is showing. Solid green otherwise. |
-| **Bottom pad 4** (red) | the knobs **edit the pattern** (edit mode). Solid red otherwise. |
+| **Bottom pad 4** (green) | the **Sampler macros** are on (see [Sampler macros](#sampler-macros-automatic-or-toggle)). Solid green otherwise. |
+| **Top pad 4** (red, above it) | the knobs **edit the pattern** (edit mode). Solid red otherwise. |
 | Pan, Device or Sends | the active knob mode, when neither of the above applies |
 
-The macros win over edit mode, as for the knobs themselves: in edit mode with the
-Sampler tab showing, the green pad blinks and pad 4 stays solid. Both lights are
-only lights: they share their message with the fold pads (see below).
+The macros win over edit mode, as for the knobs themselves.
 
 In **edit mode** the knobs edit the pattern, so no knob mode is active: the Pan,
-Device and Sends pads are lit **solid**, and **pad 4 blinks red** as a reminder that
-you are in edit mode. In the other modes pad 4 is **red**, solid. Pad 4 is only a
-light; it shares its message with the fold pads (see below).
+Device and Sends pads are lit **solid**, and **top pad 4 blinks red** as a reminder that
+you are in edit mode.
 
-**Fold / unfold frames.** In this layer pad 4 and all 8 pads of the top row send the
-same message (CC 0), so the tool can't tell them apart: any of these 9 pads folds
-and unfolds. The light is on **top pad 7**, above View:
-
-| State | Light |
-|---|---|
-| unfolded (normal) | yellow |
-| folded | yellow, **blinking** |
-
-- **Folding** hides the **upper frame** (scopes) and the **right frame** (disk
-  browser and instrument box), for more room in edit mode or with many mixer
-  faders. The lower frame (DSP chain) and the middle frame stay.
-- **Unfolding** brings back what was visible before. A frame you had hidden yourself
-  stays hidden.
-- It works in every pad mode and doesn't change the view.
-- The light follows the window: if you show a frame with the mouse, the pad is solid
-  again and the next press folds again. Folded means both frames are hidden.
+**Macro toggle.** Bottom pad 4 and all 8 pads of the top row send the same message
+(CC 0), so the tool can't tell them apart: any of these 9 pads switches the Sampler
+macros on or off. Only bottom pad 4 and top pad 4 have a light.
+(Earlier versions used this message to fold the upper and right frame. That is gone.)
 
 - The keystrokes (pads 5–8) are with the keyboard set to **PC / Windows**. See
   [Keyboard: computer type](#keyboard-computer-type-pc--mac).
@@ -755,7 +774,7 @@ ignores the other commands.
 | Shift | CC 105, ch 13 |
 | Encoder turn / press | CC 103 (>64 right, <64 left) / CC 102, ch 1 |
 | Buttons right of pads | CC 107 / 108, ch 1 (127 press, 0 release) |
-| 4th Shift/DAW pad and the whole top row | CC 0, ch 1, 127 on press |
+| 4th Shift/DAW pad (bottom) and the whole top row | CC 0, ch 1, 127 on press (toggles the Sampler macros) |
 | Pads | notes 40–43, 48–51 (top row), 36–39, 44–47 (bottom row), ch 1 |
 | Pad LEDs | note-on, ch 1, velocity = colour (see palette below); +64 = blink |
 | Pad LEDs, locked DAW layer | note-on, **ch 3**, same notes and palette |
@@ -846,11 +865,11 @@ Needs `luajit` or `lua5.1`, plus `luac5.1` for the first two checks. On Arch:
 | `test_edit_pads.lua` | all 16 edit pads, record blink, copy / paste |
 | `test_edit_knobs.lua` | the 8 edit knobs, pick-up, effect columns |
 | `test_pattern_mode.lua` | queue, double tap, play from line, queue several, theme colour |
-| `test_macros.lua` | knobs = instrument macros in the Sampler tab |
+| `test_macros.lua` | instrument macros: automatic in an attached Sampler tab, toggle, detached editor |
 | `test_edit_columns.lua` | edit mode, Back + bottom row: column setup of the track |
 | `test_back_row.lua` | Back layer bottom row: mode colours, Pan bar, Sends level bar |
-| `test_device_layer.lua` | Back layer: select, double tap bypass, swap two devices, presets |
-| `test_knob_modes.lua` | Pan / Device / Sends press and the view it shows |
+| `test_device_layer.lua` | Back layer: select, double tap bypass, swap two devices, presets, Sampler tabs |
+| `test_knob_modes.lua` | Pan / Device / Sends press (no view change), first effect selected in Device mode |
 | `test_instrument_mode_and_leds.lua` | startup SysEx, pad notes and octave, pad LEDs, locked DAW layer, Back + pads, mixer buttons, faders, transport |
 
 What the tests **can't** check: the real keyboard and real Renoise. The mock

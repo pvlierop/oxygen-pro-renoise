@@ -55,7 +55,7 @@ local CC_FADER_FIRST = 12        -- 12..19
 local CC_KNOB_FIRST = 22         -- 22..29
 local CC_MASTER = 41
 local CC_BUTTON_FIRST = 32       -- 32..39
-local CC_FOLD_FRAMES = 0         -- 4th pad and the whole top row of the Shift/DAW pads (127 on press)
+local CC_SAMPLER_TOGGLE = 0       -- bottom pad 4 and the whole top row of the Shift/DAW pads (127 on press)
 local CC_ENCODER = 103
 local CC_ENCODER_PUSH = 102
 local CC_BACK = 104
@@ -135,7 +135,7 @@ return {
   CC_ENCODER = CC_ENCODER,
   CC_ENCODER_PUSH = CC_ENCODER_PUSH,
   CC_FADER_FIRST = CC_FADER_FIRST,
-  CC_FOLD_FRAMES = CC_FOLD_FRAMES,
+  CC_SAMPLER_TOGGLE = CC_SAMPLER_TOGGLE,
   CC_FORWARD = CC_FORWARD,
   CC_KNOB_FIRST = CC_KNOB_FIRST,
   CC_LOOP = CC_LOOP,

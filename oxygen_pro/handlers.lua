@@ -16,7 +16,7 @@ local M_pads = require("oxygen_pro.pads")
 local BANK_SIZE, BUTTON_MODE_BY_CC, CC_BACK, CC_BANK_LEFT = M_constants.BANK_SIZE, M_constants.BUTTON_MODE_BY_CC, M_constants.CC_BACK, M_constants.CC_BANK_LEFT
 local CC_BANK_RIGHT, CC_BUTTON_FIRST, CC_CH1, CC_CH13 = M_constants.CC_BANK_RIGHT, M_constants.CC_BUTTON_FIRST, M_constants.CC_CH1, M_constants.CC_CH13
 local CC_CH16, CC_ENCODER, CC_ENCODER_PUSH, CC_FADER_FIRST = M_constants.CC_CH16, M_constants.CC_ENCODER, M_constants.CC_ENCODER_PUSH, M_constants.CC_FADER_FIRST
-local CC_FOLD_FRAMES, CC_FORWARD, CC_KNOB_FIRST, CC_LOOP = M_constants.CC_FOLD_FRAMES, M_constants.CC_FORWARD, M_constants.CC_KNOB_FIRST, M_constants.CC_LOOP
+local CC_SAMPLER_TOGGLE, CC_FORWARD, CC_KNOB_FIRST, CC_LOOP = M_constants.CC_SAMPLER_TOGGLE, M_constants.CC_FORWARD, M_constants.CC_KNOB_FIRST, M_constants.CC_LOOP
 local CC_MASTER, CC_METRONOME, CC_PAD_OCTAVE_DOWN, CC_PAD_OCTAVE_UP = M_constants.CC_MASTER, M_constants.CC_METRONOME, M_constants.CC_PAD_OCTAVE_DOWN, M_constants.CC_PAD_OCTAVE_UP
 local CC_PLAY, CC_RECORD, CC_REWIND, CC_SHIFT = M_constants.CC_PLAY, M_constants.CC_RECORD, M_constants.CC_REWIND, M_constants.CC_SHIFT
 local CC_STOP, CHANNEL_AT_CH1, KNOB_MODE_BY_CC, MUTE_ACTIVE = M_constants.CC_STOP, M_constants.CHANNEL_AT_CH1, M_constants.KNOB_MODE_BY_CC, M_constants.MUTE_ACTIVE
@@ -27,12 +27,12 @@ local bankable_tracks, current_song, log, master_track_index = M_util.bankable_t
 local slot_track_index, status = M_util.slot_track_index, M_util.status
 local drain_output, forward = M_output.drain_output, M_output.forward
 local LINEAR_SCALE, VOLUME_SCALE, apply_control = M_scaling.LINEAR_SCALE, M_scaling.VOLUME_SCALE, M_scaling.apply_control
-local send_amount, set_bank, sync_param_page = M_bank.send_amount, M_bank.set_bank, M_bank.sync_param_page
-local MIXER_FRAME, PATTERN_EDITOR_FRAME, edit_track, handle_edit_knob = M_edit.MIXER_FRAME, M_edit.PATTERN_EDITOR_FRAME, M_edit.edit_track, M_edit.handle_edit_knob
+local ensure_selected_device, send_amount, set_bank, sync_param_page = M_bank.ensure_selected_device, M_bank.send_amount, M_bank.set_bank, M_bank.sync_param_page
+local PATTERN_EDITOR_FRAME, edit_track, handle_edit_knob = M_edit.PATTERN_EDITOR_FRAME, M_edit.edit_track, M_edit.handle_edit_knob
 local move_line = M_edit.move_line
 local pattern_enter, pattern_page_step = M_pattern.pattern_enter, M_pattern.pattern_page_step
-local back_row_turn, instrument_editor_showing = M_back_row.back_row_turn, M_back_row.instrument_editor_showing
-local toggle_frames_fold = M_led_update.toggle_frames_fold
+local back_row_turn = M_back_row.back_row_turn
+local macros_active, toggle_macros = M_back_row.macros_active, M_back_row.toggle_macros
 local handle_pad_off, handle_pad_on, release_sounding_notes, shift_pad_octave = M_pads.handle_pad_off, M_pads.handle_pad_on, M_pads.release_sounding_notes, M_pads.shift_pad_octave
 local step_preset = M_pads.step_preset
 
@@ -70,7 +70,7 @@ do
 
   -- true when it handled the knob
   function handle_macro_knob(song, knob, input)
-    if not instrument_editor_showing() then return false end
+    if not macros_active() then return false end
     local instrument = song.selected_instrument
     local macro = instrument and instrument.macros and instrument.macros[knob]
     if not macro then return true end
@@ -404,20 +404,19 @@ end
 -- in the instrument editor the knobs would be the macros). Not in edit
 -- mode: there the knobs edit the pattern, so the Pattern Editor stays.
 local function set_knob_mode(mode)
-  if mode ~= state.knob_mode then
+  if mode ~= state.knob_mode or state.macros_on then
     state.knob_mode = mode
+    -- the knobs change function (macros off, or another mode): fresh takeover
+    if state.macros_on then
+      state.macros_on = false
+      state.takeover = {}
+    end
     status("knobs: " .. mode)
   end
-  if state.pad_mode == "edit" then return end
-  pcall(function()
-    local window = renoise.app().window
-    local frame = window.active_middle_frame
-    if mode == "pan" or mode == "sends" then
-      window.active_middle_frame = MIXER_FRAME
-    elseif mode == "device" and frame >= 3 and frame <= 7 then
-      window.active_middle_frame = PATTERN_EDITOR_FRAME
-    end
-  end)
+  if mode == "device" then   -- nothing selected yet: take the first effect
+    local song = current_song()
+    if song then ensure_selected_device(song) end
+  end
 end
 
 local function on_midi(message)
@@ -453,8 +452,8 @@ local function on_midi(message)
         handle_track_button(cc - CC_BUTTON_FIRST + 1)
       elseif cc == CC_ENCODER then
         handle_encoder((value > 64 and 1) or (value < 64 and -1) or 0)
-      elseif cc == CC_FOLD_FRAMES and value > 0 then
-        toggle_frames_fold()
+      elseif cc == CC_SAMPLER_TOGGLE and value > 0 then
+        toggle_macros()
       elseif cc == CC_ENCODER_PUSH then
         handle_encoder_push(value > 0)
       elseif cc == CC_BANK_LEFT then

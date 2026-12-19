@@ -21,7 +21,8 @@ local send = M_output.send
 local button_lit, pad_colour, set_led = M_led_basics.button_lit, M_led_basics.pad_colour, M_led_basics.set_led
 local edit_pad_colour = M_edit.edit_pad_colour
 local pattern_pad_colour, pattern_sync = M_pattern.pattern_pad_colour, M_pattern.pattern_sync
-local MODE_COLOUR, back_row_colour, instrument_editor_showing = M_back_row.MODE_COLOUR, M_back_row.back_row_colour, M_back_row.instrument_editor_showing
+local MODE_COLOUR, back_row_colour = M_back_row.MODE_COLOUR, M_back_row.back_row_colour
+local macros_active = M_back_row.macros_active
 
 -- Software blink between two colours: the keyboard's own blink (+64) always
 -- goes to white. The phase flips twice a second; the pad colour follows on
@@ -74,69 +75,34 @@ end
 -- Locked DAW pad layer (Shift + bank right): the keyboard keeps the pad
 -- functions, the tool only sets the colours, on MIDI channel 3. Bottom row
 -- left to right; the active knob mode blinks. Bottom pad 4 and the whole top
--- row send one shared message (CC 0): fold / unfold the upper and right frame.
--- Only top pad 7 (above View) shows that state: yellow = unfolded, blinking =
--- folded. Bottom pad 4 (red) and top pad 4 (green) are only lights, for what
--- the knobs do besides the three knob modes: bottom pad 4 blinks in edit mode
--- (the knobs edit the pattern), top pad 4 blinks when the Sampler tab shows
--- (the knobs are the instrument macros). Only one light blinks at a time.
+-- row send one shared message (CC 0): the knobs <-> instrument macros toggle
+-- (only in a Sampler tab). Two pads are only lights, for what the knobs do
+-- besides the three knob modes: top pad 4 (red) blinks in edit mode (the knobs
+-- edit the pattern), bottom pad 4 (green) blinks while the knobs are the
+-- instrument macros. Only one light blinks at a time.
 local DAW_PAD_COLOURS = {
   [36] = MODE_COLOUR.pan,     -- 1 Pan
   [37] = MODE_COLOUR.device,  -- 2 Device
   [38] = MODE_COLOUR.sends,   -- 3 Sends
-  [39] = PAD_RED,         -- 4 only a light: red, blinking in edit mode
-  [43] = PAD_GREEN,       -- top 4 only a light: Sampler, blinking when the knobs are the macros
-  [50] = PAD_YELLOW,      -- top 7 (above View): fold / unfold frames
+  [39] = PAD_GREEN,       -- 4 Sampler macros toggle: blinks when the knobs are the macros
+  [43] = PAD_RED,         -- top 4 only a light: red, blinking in edit mode
   [44] = PAD_WHITE,       -- 5 Save (Ctrl+S)
   [45] = PAD_CHARTREUSE,  -- 6 Quantize (Ctrl+U)
   [46] = PAD_WHITE,       -- 7 View (Tab)
   [47] = PAD_RED,         -- 8 Undo (Ctrl+Z)
 }
 local DAW_PAD_KNOB_MODE = { [36] = "pan", [37] = "device", [38] = "sends" }
-local FOLD_PAD_NOTE = 50
--- Bottom pad 4 has no function of its own (it shares CC 0 with the fold pads),
--- so it is only a light: red, and blinking red while the pad mode is edit
--- mode, where the knobs edit the pattern and the knob mode pads (1-3) don't
--- apply.
-local EDIT_INDICATOR_NOTE = 39
-local SAMPLER_INDICATOR_NOTE = 43   -- top pad 4, above it
-
--- Fold the upper frame (scopes) and the right frame (disk browser, instrument
--- box) for more room, e.g. in edit mode or with many mixer faders. The state
--- is read from the window, so it also follows changes made with the mouse:
--- folded = both frames hidden. Unfolding brings back what was visible before.
-local function frames_folded()
-  local ok, folded = pcall(function()
-    local window = renoise.app().window
-    return not window.upper_frame_is_visible and not window.right_frame_is_visible
-  end)
-  return ok and folded
-end
-
-local function toggle_frames_fold()
-  local window = renoise.app().window
-  if frames_folded() then
-    local before = state.frames_before or { upper = true, right = true }
-    window.upper_frame_is_visible = before.upper
-    window.right_frame_is_visible = before.right
-    state.frames_before = nil
-    status("frames: unfolded")
-  else
-    state.frames_before = { upper = window.upper_frame_is_visible, right = window.right_frame_is_visible }
-    window.upper_frame_is_visible = false
-    window.right_frame_is_visible = false
-    status("frames: folded (upper and right frame hidden)")
-  end
-end
+local SAMPLER_INDICATOR_NOTE = 39   -- bottom pad 4
+local EDIT_INDICATOR_NOTE = 43      -- top pad 4, above it
 
 local function update_daw_pad_leds()
   for _, note in ipairs(PAD_NOTES) do
     local colour = DAW_PAD_COLOURS[note] or PAD_OFF
     -- What the knobs do right now; that one light blinks, the others are solid.
-    -- The macros win over edit mode (see handle_knob), then edit mode, then
-    -- the knob mode chosen with Shift + pad.
+    -- The macros (toggled on, in a Sampler tab) win over edit mode (see
+    -- handle_knob), then edit mode, then the knob mode chosen with Shift + pad.
     local target = state.knob_mode
-    if instrument_editor_showing() then
+    if macros_active() then
       target = "macros"
     elseif state.pad_mode == "edit" then
       target = "edit"
@@ -145,9 +111,6 @@ local function update_daw_pad_leds()
       or (note == EDIT_INDICATOR_NOTE and target == "edit")
       or (note == SAMPLER_INDICATOR_NOTE and target == "macros")
     then
-      colour = colour + PAD_BLINK
-    end
-    if note == FOLD_PAD_NOTE and frames_folded() then
       colour = colour + PAD_BLINK
     end
     if state.daw_leds[note] ~= colour then
@@ -202,6 +165,5 @@ end
 
 return {
   all_leds_off = all_leds_off,
-  toggle_frames_fold = toggle_frames_fold,
   update_leds = update_leds,
 }

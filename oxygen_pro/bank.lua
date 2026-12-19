@@ -46,10 +46,39 @@ end
 -- Device mode
 --------------------------------------------------------------------------------
 
+-- Select device `index` in the selected track's DSP chain. The API docs mark
+-- the index as read-only, but it is writable in practice; fall back to the
+-- older (deprecated) property if needed.
+local function select_device(song, index)
+  if not song.selected_track.devices[index] then return false end
+  local ok = pcall(function() song.selected_track_device_index = index end)
+  if not ok then
+    ok = pcall(function() song.selected_device_index = index end)
+  end
+  if not ok then
+    status("could not select device " .. index)
+  end
+  return ok
+end
+
+-- Nothing selected (a track you have not looked at, or the first time): select the
+-- first effect, so the Device knobs, the page pads and the presets work at once.
+-- The first device of every track is its Mixer device; the first real effect is the
+-- second one. With no effect the Mixer device is used.
+local function ensure_selected_device(song)
+  if song.selected_track_device then return song.selected_track_device end
+  local devices = song.selected_track.devices
+  local index = (devices[2] and 2) or (devices[1] and 1) or nil
+  if index and select_device(song, index) then
+    return song.selected_track_device
+  end
+  return nil
+end
+
 -- Selected device in the DSP chain, plus an id so the parameter page can be
 -- reset when another device gets selected
 local function selected_device(song)
-  local device = song.selected_track_device
+  local device = ensure_selected_device(song)
   if not device then return nil end
   return device, ("%d:%d"):format(song.selected_track_index, song.selected_track_device_index)
 end
@@ -75,21 +104,6 @@ local function send_amount(track)
   end
 end
 
--- Select device `index` in the selected track's DSP chain. The API docs mark
--- the index as read-only, but it is writable in practice; fall back to the
--- older (deprecated) property if needed.
-local function select_device(song, index)
-  if not song.selected_track.devices[index] then return false end
-  local ok = pcall(function() song.selected_track_device_index = index end)
-  if not ok then
-    ok = pcall(function() song.selected_device_index = index end)
-  end
-  if not ok then
-    status("could not select device " .. index)
-  end
-  return ok
-end
-
 local function select_param_page(song, page_number)
   local device = sync_param_page(song)
   if not device then return end
@@ -102,6 +116,7 @@ local function select_param_page(song, page_number)
 end
 
 return {
+  ensure_selected_device = ensure_selected_device,
   follow_selection = follow_selection,
   select_device = select_device,
   select_param_page = select_param_page,

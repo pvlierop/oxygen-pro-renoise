@@ -147,7 +147,7 @@ function M.new(opts)
     statuses = {}, logs = {}, sent = {}, calls = {}, timers = {},
     idle = {}, theme_notifiers = {}, now = 1000,
     virtual_ms = 0, timer_ms = {}, timer_due = {},
-    frame = 1, matrix_visible = false,
+    frame = 1, matrix_visible = false, mixer_detached = false, editor_detached = false,
     upper_visible = true, lower_visible = true, right_visible = true,
     theme_rgb = { 241, 106, 50 },   -- Renoise default theme "Selection_Back"
     platform = opts.platform or "LINUX", menu = {}, dialogs = {},
@@ -311,6 +311,8 @@ function M.new(opts)
       elseif k == "pattern_matrix_is_visible" then return env.matrix_visible
       elseif k == "upper_frame_is_visible" then return env.upper_visible
       elseif k == "lower_frame_is_visible" then return env.lower_visible
+      elseif k == "mixer_view_is_detached" then return env.mixer_detached
+      elseif k == "instrument_editor_is_detached" then return env.editor_detached
       elseif k == "right_frame_is_visible" then return env.right_visible end
     end,
     __newindex = function(_, k, v)
