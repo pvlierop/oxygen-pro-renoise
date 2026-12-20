@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1018 300" width="1018" height="300" role="img" aria-labelledby="t" font-family="DejaVu Sans, Verdana, sans-serif">
+<title id="t">Pattern mode: each pad is a position in the pattern sequence (page 1)</title>
+<rect width="1018" height="300" rx="10" fill="#14161a"/>
+<text x="20" y="34" font-size="18" font-weight="bold" fill="#cdd9e5">Pattern mode: each pad is a position in the pattern sequence (page 1)</text>
+<rect x="20" y="58" width="98" height="62" rx="7" fill="#f1f3f5" stroke="none" stroke-width="1.5"/>
+<text x="69.0" y="93.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">00</text>
+<rect x="126" y="58" width="98" height="62" rx="7" fill="#f1f3f5" stroke="none" stroke-width="1.5"/>
+<text x="175.0" y="93.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">01</text>
+<rect x="232" y="58" width="98" height="62" rx="7" fill="#f08c00" stroke="none" stroke-width="1.5"/>
+<text x="281.0" y="87.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">02</text>
+<text x="281.0" y="112" text-anchor="middle" font-size="10" fill="#14161a" opacity="0.85">playing</text>
+<rect x="338" y="58" width="98" height="62" rx="7" fill="#f1f3f5" stroke="none" stroke-width="1.5"/>
+<text x="387.0" y="93.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">03</text>
+<rect x="444" y="58" width="98" height="62" rx="7" fill="#f1f3f5" stroke="none" stroke-width="1.5"/>
+<text x="493.0" y="93.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">04</text>
+<rect x="550" y="58" width="98" height="62" rx="7" fill="#f08c00" stroke="#ffffff" stroke-dasharray="5 3" stroke-width="2.5"/>
+<text x="599.0" y="87.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">05</text>
+<text x="599.0" y="112" text-anchor="middle" font-size="10" fill="#14161a" opacity="0.85">queued</text>
+<rect x="656" y="58" width="98" height="62" rx="7" fill="#f1f3f5" stroke="none" stroke-width="1.5"/>
+<text x="705.0" y="93.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">06</text>
+<rect x="762" y="58" width="98" height="62" rx="7" fill="#f1f3f5" stroke="none" stroke-width="1.5"/>
+<text x="811.0" y="93.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">07</text>
+<rect x="20" y="142" width="98" height="62" rx="7" fill="#f1f3f5" stroke="none" stroke-width="1.5"/>
+<text x="69.0" y="177.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">08</text>
+<rect x="126" y="142" width="98" height="62" rx="7" fill="#f1f3f5" stroke="none" stroke-width="1.5"/>
+<text x="175.0" y="177.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">09</text>
+<rect x="232" y="142" width="98" height="62" rx="7" fill="#f1f3f5" stroke="none" stroke-width="1.5"/>
+<text x="281.0" y="177.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">10</text>
+<rect x="338" y="142" width="98" height="62" rx="7" fill="#f1f3f5" stroke="none" stroke-width="1.5"/>
+<text x="387.0" y="177.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">11</text>
+<rect x="444" y="142" width="98" height="62" rx="7" fill="#f1f3f5" stroke="none" stroke-width="1.5"/>
+<text x="493.0" y="177.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">12</text>
+<rect x="550" y="142" width="98" height="62" rx="7" fill="#f1f3f5" stroke="none" stroke-width="1.5"/>
+<text x="599.0" y="177.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">13</text>
+<rect x="656" y="142" width="98" height="62" rx="7" fill="#0d0f12" stroke="#444c56" stroke-width="1.5"/>
+<rect x="762" y="142" width="98" height="62" rx="7" fill="#0d0f12" stroke="#444c56" stroke-width="1.5"/>
+<circle cx="896" cy="89.0" r="11" fill="#4a505a"/><text x="896" y="93.0" text-anchor="middle" font-size="13" fill="#fff">›</text>
+<text x="918" y="87.0" font-size="10" fill="#8b949e">hold:</text>
+<text x="918" y="99.0" font-size="10" fill="#8b949e">queue several</text>
+<circle cx="896" cy="173.0" r="11" fill="#4a505a"/><text x="896" y="177.0" text-anchor="middle" font-size="13" fill="#fff">›</text>
+<text x="918" y="171.0" font-size="10" fill="#8b949e">hold: play</text>
+<text x="918" y="183.0" font-size="10" fill="#8b949e">from this line</text>
+<rect x="20" y="222" width="26" height="14" rx="4" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="5 3"/><text x="56" y="233" font-size="11" fill="#8b949e">dashed outline: the pad blinks</text>
+<text x="20" y="258" font-size="11" fill="#8b949e">Orange = the playing position (the theme's selection colour). White = other positions. Dark = no position (song shorter than 16).</text>
+<text x="20" y="276" font-size="11" fill="#8b949e">Tap = queue, double tap = jump now. &lt;&lt; and &gt;&gt; flip pages of 16.</text>
+</svg>

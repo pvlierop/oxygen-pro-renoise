@@ -4,6 +4,10 @@ A control surface for [Renoise](https://www.renoise.com) and the **M-Audio Oxyge
 keyboard: faders, knobs, mixer buttons with LED feedback, transport, and pads that
 play notes, edit the pattern or launch patterns, plus device control.
 
+![Simplified drawing of the Oxygen Pro 49 with numbered control groups](docs/img/keyboard.png)
+
+*The numbers are explained in [How it fits together](docs/concepts.md#the-panel).*
+
 > **Tested hardware: only the M-Audio Oxygen Pro 49.**
 > The other Oxygen Pro models (25, 61, Mini) are **not supported and untested**.
 > Support for them may come later.

@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 998 534" width="998" height="534" role="img" aria-labelledby="t" font-family="DejaVu Sans, Verdana, sans-serif">
+<title id="t">Back held: device control</title>
+<rect width="998" height="534" rx="10" fill="#14161a"/>
+<text x="20" y="34" font-size="18" font-weight="bold" fill="#cdd9e5">Back held: device control</text>
+<text x="118" y="86.0" text-anchor="end" font-size="11" fill="#8b949e">top row:</text>
+<text x="118" y="100.0" text-anchor="end" font-size="11" fill="#8b949e">devices</text>
+<rect x="130" y="58" width="98" height="62" rx="7" fill="#f1f3f5" stroke="none" stroke-width="1.5"/>
+<text x="179.0" y="87.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">Mixer</text>
+<text x="179.0" y="112" text-anchor="middle" font-size="10" fill="#14161a" opacity="0.85">device 1</text>
+<rect x="236" y="58" width="98" height="62" rx="7" fill="#f08c00" stroke="none" stroke-width="1.5"/>
+<text x="285.0" y="87.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">Filter</text>
+<text x="285.0" y="112" text-anchor="middle" font-size="10" fill="#14161a" opacity="0.85">selected</text>
+<rect x="342" y="58" width="98" height="62" rx="7" fill="#f1f3f5" stroke="none" stroke-width="1.5"/>
+<text x="391.0" y="93.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">Delay</text>
+<rect x="448" y="58" width="98" height="62" rx="7" fill="#e03131" stroke="none" stroke-width="1.5"/>
+<text x="497.0" y="87.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">Reverb</text>
+<text x="497.0" y="112" text-anchor="middle" font-size="10" fill="#ffffff" opacity="0.85">bypassed</text>
+<rect x="554" y="58" width="98" height="62" rx="7" fill="#f1f3f5" stroke="none" stroke-width="1.5"/>
+<text x="603.0" y="93.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">EQ</text>
+<rect x="660" y="58" width="98" height="62" rx="7" fill="#0d0f12" stroke="#444c56" stroke-width="1.5"/>
+<rect x="766" y="58" width="98" height="62" rx="7" fill="#0d0f12" stroke="#444c56" stroke-width="1.5"/>
+<rect x="872" y="58" width="98" height="62" rx="7" fill="#0d0f12" stroke="#444c56" stroke-width="1.5"/>
+<text x="118" y="170.0" text-anchor="end" font-size="11" fill="#8b949e">bottom row,</text>
+<text x="118" y="184.0" text-anchor="end" font-size="11" fill="#8b949e">Device mode</text>
+<rect x="130" y="142" width="98" height="62" rx="7" fill="#f1f3f5" stroke="none" stroke-width="1.5"/>
+<text x="179.0" y="177.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">page 1</text>
+<rect x="236" y="142" width="98" height="62" rx="7" fill="#1c4fd7" stroke="none" stroke-width="1.5"/>
+<text x="285.0" y="171.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">page 2</text>
+<text x="285.0" y="196" text-anchor="middle" font-size="10" fill="#ffffff" opacity="0.85">selected</text>
+<rect x="342" y="142" width="98" height="62" rx="7" fill="#f1f3f5" stroke="none" stroke-width="1.5"/>
+<text x="391.0" y="177.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">page 3</text>
+<rect x="448" y="142" width="98" height="62" rx="7" fill="#f1f3f5" stroke="none" stroke-width="1.5"/>
+<text x="497.0" y="177.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">page 4</text>
+<rect x="554" y="142" width="98" height="62" rx="7" fill="#0d0f12" stroke="#444c56" stroke-width="1.5"/>
+<rect x="660" y="142" width="98" height="62" rx="7" fill="#0d0f12" stroke="#444c56" stroke-width="1.5"/>
+<rect x="766" y="142" width="98" height="62" rx="7" fill="#0d0f12" stroke="#444c56" stroke-width="1.5"/>
+<rect x="872" y="142" width="98" height="62" rx="7" fill="#0d0f12" stroke="#444c56" stroke-width="1.5"/>
+<text x="118" y="254.0" text-anchor="end" font-size="11" fill="#8b949e">bottom row,</text>
+<text x="118" y="268.0" text-anchor="end" font-size="11" fill="#8b949e">Pan mode</text>
+<rect x="130" y="226" width="98" height="62" rx="7" fill="#f1f3f5" stroke="none" stroke-width="1.5"/>
+<text x="179.0" y="261.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">L 100%</text>
+<rect x="236" y="226" width="98" height="62" rx="7" fill="#f1f3f5" stroke="none" stroke-width="1.5"/>
+<text x="285.0" y="261.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">L 67%</text>
+<rect x="342" y="226" width="98" height="62" rx="7" fill="#f1f3f5" stroke="none" stroke-width="1.5"/>
+<text x="391.0" y="261.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">L 33%</text>
+<rect x="448" y="226" width="98" height="62" rx="7" fill="#15aabf" stroke="none" stroke-width="1.5"/>
+<text x="497.0" y="261.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">centre</text>
+<rect x="554" y="226" width="98" height="62" rx="7" fill="#15aabf" stroke="none" stroke-width="1.5"/>
+<text x="603.0" y="261.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">R 33%</text>
+<rect x="660" y="226" width="98" height="62" rx="7" fill="#15aabf" stroke="none" stroke-width="1.5"/>
+<text x="709.0" y="261.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">R 67%</text>
+<rect x="766" y="226" width="98" height="62" rx="7" fill="#f1f3f5" stroke="none" stroke-width="1.5"/>
+<text x="815.0" y="261.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">R 100%</text>
+<rect x="872" y="226" width="98" height="62" rx="7" fill="#0d0f12" stroke="#444c56" stroke-width="1.5"/>
+<text x="118" y="338.0" text-anchor="end" font-size="11" fill="#8b949e">bottom row,</text>
+<text x="118" y="352.0" text-anchor="end" font-size="11" fill="#8b949e">Sends mode</text>
+<rect x="130" y="310" width="98" height="62" rx="7" fill="#d6336c" stroke="none" stroke-width="1.5"/>
+<text x="179.0" y="345.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">0%</text>
+<rect x="236" y="310" width="98" height="62" rx="7" fill="#d6336c" stroke="none" stroke-width="1.5"/>
+<text x="285.0" y="345.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">14%</text>
+<rect x="342" y="310" width="98" height="62" rx="7" fill="#d6336c" stroke="none" stroke-width="1.5"/>
+<text x="391.0" y="345.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">29%</text>
+<rect x="448" y="310" width="98" height="62" rx="7" fill="#d6336c" stroke="none" stroke-width="1.5"/>
+<text x="497.0" y="345.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">43%</text>
+<rect x="554" y="310" width="98" height="62" rx="7" fill="#d6336c" stroke="none" stroke-width="1.5"/>
+<text x="603.0" y="345.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">57%</text>
+<rect x="660" y="310" width="98" height="62" rx="7" fill="#f1f3f5" stroke="none" stroke-width="1.5"/>
+<text x="709.0" y="345.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">71%</text>
+<rect x="766" y="310" width="98" height="62" rx="7" fill="#f1f3f5" stroke="none" stroke-width="1.5"/>
+<text x="815.0" y="345.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">86%</text>
+<rect x="872" y="310" width="98" height="62" rx="7" fill="#f1f3f5" stroke="none" stroke-width="1.5"/>
+<text x="921.0" y="345.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">100%</text>
+<text x="118" y="422.0" text-anchor="end" font-size="11" fill="#8b949e">bottom row,</text>
+<text x="118" y="436.0" text-anchor="end" font-size="11" fill="#8b949e">edit mode</text>
+<rect x="130" y="394" width="98" height="62" rx="7" fill="#2f9e44" stroke="none" stroke-width="1.5"/>
+<text x="179.0" y="422.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">volume</text>
+<text x="179.0" y="436.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">column</text>
+<rect x="236" y="394" width="98" height="62" rx="7" fill="#f1f3f5" stroke="none" stroke-width="1.5"/>
+<text x="285.0" y="422.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">panning</text>
+<text x="285.0" y="436.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">column</text>
+<rect x="342" y="394" width="98" height="62" rx="7" fill="#f1f3f5" stroke="none" stroke-width="1.5"/>
+<text x="391.0" y="422.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">delay</text>
+<text x="391.0" y="436.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">column</text>
+<rect x="448" y="394" width="98" height="62" rx="7" fill="#2f9e44" stroke="none" stroke-width="1.5"/>
+<text x="497.0" y="422.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">local FX</text>
+<text x="497.0" y="436.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">column</text>
+<rect x="554" y="394" width="98" height="62" rx="7" fill="#f08c00" stroke="none" stroke-width="1.5"/>
+<text x="603.0" y="422.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">note col.</text>
+<text x="603.0" y="436.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">fewer</text>
+<rect x="660" y="394" width="98" height="62" rx="7" fill="#f08c00" stroke="none" stroke-width="1.5"/>
+<text x="709.0" y="422.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">note col.</text>
+<text x="709.0" y="436.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">more</text>
+<rect x="766" y="394" width="98" height="62" rx="7" fill="#faa2c1" stroke="none" stroke-width="1.5"/>
+<text x="815.0" y="422.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">effect col.</text>
+<text x="815.0" y="436.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">fewer</text>
+<rect x="872" y="394" width="98" height="62" rx="7" fill="#faa2c1" stroke="none" stroke-width="1.5"/>
+<text x="921.0" y="422.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">effect col.</text>
+<text x="921.0" y="436.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">more</text>
+<text x="20" y="492" font-size="11" fill="#8b949e">Top row: orange = selected device (blinks orange and red when it is also bypassed), white = other devices, red = bypassed, dark = no device.</text>
+<text x="20" y="510" font-size="11" fill="#8b949e">Bottom row: it follows the knob mode. Pan: 67% right here. Sends: 57% here. Lit pads are in the colour of the mode.</text>
+</svg>

@@ -10,6 +10,8 @@ The pads play notes on the selected instrument and record into the selected
 track, just like the keys. Renoise doesn't tie instruments to tracks: whatever
 instrument is selected is the one that plays.
 
+![Instrument mode: the 16 pads play notes, with the note names of the default range](img/pads-instrument.svg)
+
 Linear layout, bottom row first:
 
 ```
@@ -33,6 +35,8 @@ The range runs from C-0 to C-8. It's saved and shown in the status bar, for exam
 Renoise's own edit mode (record) is left as it is: switch it with the **Record**
 button or the **Record** pad.
 The pads edit at the cursor, and the **encoder moves the cursor** up / down.
+
+![Edit mode: the 16 pads with their functions and colours](img/pads-edit.svg)
 
 ```
 top row:     Note-off | Delete | Insert line | Delete line | Transpose -1 | Transpose +1 | Clone pattern | Redo
@@ -69,6 +73,8 @@ hand.
 - Pads in edit mode don't play notes. The keys still do.
 - **Back + pads** (device control) works in both modes.
 
+![Edit mode: knobs 1 to 8 and the field of the line that each one edits](img/knobs-edit.svg)
+
 **Knobs in edit mode** edit the note column at the cursor. The knob mode on the
 keyboard (pan / device / sends) doesn't matter here. The knobs are absolute, so
 knob halfway = `40` for volume. The status bar shows the value written.
@@ -102,6 +108,8 @@ away in every mode. The column knob (8) never needs to catch.
 - Back in instrument mode, the knobs follow the knob mode again.
 
 ## Pattern mode: launching patterns
+
+![Pattern mode: the pads are sequence positions; orange plays, blinking orange is queued](img/pads-pattern.svg)
 
 Each pad is a **position in the pattern sequence**, which
 plays all tracks together. Switch to it with the **encoder press**. The tool opens the
@@ -160,6 +168,8 @@ have several pages; **<< / >>** flip between them (see below).
   Entering pattern mode shows the playing pattern's page.
 
 ## With Back held: device control
+
+![With Back held: the top row selects devices, the bottom row follows the knob mode](img/pads-back.svg)
 
 | Pads | Action | LED |
 |---|---|---|

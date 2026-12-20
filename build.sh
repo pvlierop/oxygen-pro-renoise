@@ -19,6 +19,6 @@ tests/run.sh >/dev/null
 out="dist/${id}_V${version}.xrnx"
 mkdir -p dist
 rm -f "$out"
-zip -q "$out" main.lua oxygen_pro/*.lua manifest.xml README.md LICENSE CHANGELOG.md docs/*.md
+zip -q "$out" main.lua oxygen_pro/*.lua manifest.xml README.md LICENSE CHANGELOG.md docs/*.md docs/img/*.svg docs/img/*.png docs/img/*.jpg
 echo "built $out"
 unzip -l "$out"

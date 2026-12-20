@@ -11,6 +11,17 @@ Versions 0.1 to 0.26 are summarised from notes and are less detailed.
   shows both modes on one line, for example *Pads: Edit (pads edit, encoder = cursor) |
   Knobs: Edit (then Pan)*. Before, each change showed only its own part (*knobs: pan*,
   *pads: EDIT mode ...*). Pressing the same knob mode again shows the line too.
+- A picture of the faders, the mixer buttons and the button modes (`docs/img/faders.svg`, made by
+  `docs/img/make_faders.py`) on the Controls page.
+- A picture of what knobs 1–8 control in every mode (`docs/img/knobs-modes.svg`, made by
+  `docs/img/make_knob_modes.py`).
+- A picture of the 8 knobs in edit mode (`docs/img/knobs-edit.svg`, made by `docs/img/make_knobs.py`).
+- Pad images (`docs/img/pads-*.svg`, made by `docs/img/make_pads.py`) for the instrument, edit and
+  pattern modes, the Back layer and the Shift layer, in the tool's pad colours.
+- The keyboard drawing is also at the top of the README (as `docs/img/keyboard.png`, made by the same
+  script, for places that don't show SVG; a JPEG, `docs/img/keyboard.jpg`, is made too).
+- A drawing of the keyboard (`docs/img/keyboard.svg`, made by `docs/img/make_keyboard.py`, following the
+  real panel layout) with numbered control groups, on the *How it fits together* page.
 - New manual page **How it fits together** (`docs/concepts.md`): the modes and layers, what the
   knobs, pads and encoder do right now (with a diagram), and a typical session.
 - **The manual is split into pages** in `docs/`: *getting started*, *controls*, *pads*,

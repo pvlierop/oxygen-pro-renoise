@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1018 282" width="1018" height="282" role="img" aria-labelledby="t" font-family="DejaVu Sans, Verdana, sans-serif">
+<title id="t">Instrument mode: the pads play notes</title>
+<rect width="1018" height="282" rx="10" fill="#14161a"/>
+<text x="20" y="34" font-size="18" font-weight="bold" fill="#cdd9e5">Instrument mode: the pads play notes</text>
+<rect x="20" y="58" width="98" height="62" rx="7" fill="#339af0" stroke="none" stroke-width="1.5"/>
+<text x="69.0" y="93.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">G#3</text>
+<rect x="126" y="58" width="98" height="62" rx="7" fill="#339af0" stroke="none" stroke-width="1.5"/>
+<text x="175.0" y="93.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">A-3</text>
+<rect x="232" y="58" width="98" height="62" rx="7" fill="#339af0" stroke="none" stroke-width="1.5"/>
+<text x="281.0" y="93.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">A#3</text>
+<rect x="338" y="58" width="98" height="62" rx="7" fill="#339af0" stroke="none" stroke-width="1.5"/>
+<text x="387.0" y="93.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">B-3</text>
+<rect x="444" y="58" width="98" height="62" rx="7" fill="#339af0" stroke="none" stroke-width="1.5"/>
+<text x="493.0" y="93.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">C-4</text>
+<rect x="550" y="58" width="98" height="62" rx="7" fill="#339af0" stroke="none" stroke-width="1.5"/>
+<text x="599.0" y="93.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">C#4</text>
+<rect x="656" y="58" width="98" height="62" rx="7" fill="#339af0" stroke="none" stroke-width="1.5"/>
+<text x="705.0" y="93.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">D-4</text>
+<rect x="762" y="58" width="98" height="62" rx="7" fill="#339af0" stroke="none" stroke-width="1.5"/>
+<text x="811.0" y="93.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">D#4</text>
+<rect x="20" y="142" width="98" height="62" rx="7" fill="#339af0" stroke="none" stroke-width="1.5"/>
+<text x="69.0" y="177.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">C-3</text>
+<rect x="126" y="142" width="98" height="62" rx="7" fill="#339af0" stroke="none" stroke-width="1.5"/>
+<text x="175.0" y="177.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">C#3</text>
+<rect x="232" y="142" width="98" height="62" rx="7" fill="#339af0" stroke="none" stroke-width="1.5"/>
+<text x="281.0" y="177.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">D-3</text>
+<rect x="338" y="142" width="98" height="62" rx="7" fill="#339af0" stroke="none" stroke-width="1.5"/>
+<text x="387.0" y="177.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">D#3</text>
+<rect x="444" y="142" width="98" height="62" rx="7" fill="#339af0" stroke="none" stroke-width="1.5"/>
+<text x="493.0" y="177.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">E-3</text>
+<rect x="550" y="142" width="98" height="62" rx="7" fill="#339af0" stroke="none" stroke-width="1.5"/>
+<text x="599.0" y="177.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">F-3</text>
+<rect x="656" y="142" width="98" height="62" rx="7" fill="#339af0" stroke="none" stroke-width="1.5"/>
+<text x="705.0" y="177.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">F#3</text>
+<rect x="762" y="142" width="98" height="62" rx="7" fill="#339af0" stroke="none" stroke-width="1.5"/>
+<text x="811.0" y="177.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">G-3</text>
+<circle cx="896" cy="89.0" r="11" fill="#4a505a"/><text x="896" y="93.0" text-anchor="middle" font-size="13" fill="#fff">›</text>
+<text x="918" y="87.0" font-size="10" fill="#8b949e">pads one</text>
+<text x="918" y="99.0" font-size="10" fill="#8b949e">octave up</text>
+<circle cx="896" cy="173.0" r="11" fill="#4a505a"/><text x="896" y="177.0" text-anchor="middle" font-size="13" fill="#fff">›</text>
+<text x="918" y="171.0" font-size="10" fill="#8b949e">pads one</text>
+<text x="918" y="183.0" font-size="10" fill="#8b949e">octave down</text>
+<text x="20" y="240" font-size="11" fill="#8b949e">The pads have the colour of the selected track (azure here). A pad lights white while you hold it.</text>
+<text x="20" y="258" font-size="11" fill="#8b949e">The note names are for the default range (bottom left = C-3).</text>
+</svg>

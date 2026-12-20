@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1018 264" width="1018" height="264" role="img" aria-labelledby="t" font-family="DejaVu Sans, Verdana, sans-serif">
+<title id="t">Edit mode: the pads edit the pattern at the cursor</title>
+<rect width="1018" height="264" rx="10" fill="#14161a"/>
+<text x="20" y="34" font-size="18" font-weight="bold" fill="#cdd9e5">Edit mode: the pads edit the pattern at the cursor</text>
+<rect x="20" y="58" width="98" height="62" rx="7" fill="#f08c00" stroke="none" stroke-width="1.5"/>
+<text x="69.0" y="93.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">Note-off</text>
+<rect x="126" y="58" width="98" height="62" rx="7" fill="#e03131" stroke="none" stroke-width="1.5"/>
+<text x="175.0" y="93.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">Delete</text>
+<rect x="232" y="58" width="98" height="62" rx="7" fill="#2f9e44" stroke="none" stroke-width="1.5"/>
+<text x="281.0" y="86.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">Insert</text>
+<text x="281.0" y="100.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">line</text>
+<rect x="338" y="58" width="98" height="62" rx="7" fill="#faa2c1" stroke="none" stroke-width="1.5"/>
+<text x="387.0" y="86.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">Delete</text>
+<text x="387.0" y="100.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">line</text>
+<rect x="444" y="58" width="98" height="62" rx="7" fill="#339af0" stroke="none" stroke-width="1.5"/>
+<text x="493.0" y="86.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">Transpose</text>
+<text x="493.0" y="100.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">−1</text>
+<rect x="550" y="58" width="98" height="62" rx="7" fill="#339af0" stroke="none" stroke-width="1.5"/>
+<text x="599.0" y="86.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">Transpose</text>
+<text x="599.0" y="100.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">+1</text>
+<rect x="656" y="58" width="98" height="62" rx="7" fill="#fcc419" stroke="none" stroke-width="1.5"/>
+<text x="705.0" y="86.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">Clone</text>
+<text x="705.0" y="100.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">pattern</text>
+<rect x="762" y="58" width="98" height="62" rx="7" fill="#9c36b5" stroke="none" stroke-width="1.5"/>
+<text x="811.0" y="93.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">Redo</text>
+<rect x="20" y="142" width="98" height="62" rx="7" fill="#f1f3f5" stroke="none" stroke-width="1.5"/>
+<text x="69.0" y="171.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">Record</text>
+<text x="69.0" y="196" text-anchor="middle" font-size="10" fill="#14161a" opacity="0.85">red blink: on</text>
+<rect x="126" y="142" width="98" height="62" rx="7" fill="#94d82d" stroke="none" stroke-width="1.5"/>
+<text x="175.0" y="170.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">Play</text>
+<text x="175.0" y="184.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">line</text>
+<rect x="232" y="142" width="98" height="62" rx="7" fill="#1c4fd7" stroke="none" stroke-width="1.5"/>
+<text x="281.0" y="170.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">Edit</text>
+<text x="281.0" y="184.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">step −</text>
+<rect x="338" y="142" width="98" height="62" rx="7" fill="#1c4fd7" stroke="none" stroke-width="1.5"/>
+<text x="387.0" y="170.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">Edit</text>
+<text x="387.0" y="184.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">step +</text>
+<rect x="444" y="142" width="98" height="62" rx="7" fill="#d6336c" stroke="none" stroke-width="1.5"/>
+<text x="493.0" y="170.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">Copy</text>
+<text x="493.0" y="184.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">line</text>
+<rect x="550" y="142" width="98" height="62" rx="7" fill="#d6336c" stroke="none" stroke-width="1.5"/>
+<text x="599.0" y="170.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">Paste</text>
+<text x="599.0" y="184.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">line</text>
+<rect x="656" y="142" width="98" height="62" rx="7" fill="#fcc419" stroke="none" stroke-width="1.5"/>
+<text x="705.0" y="170.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">New</text>
+<text x="705.0" y="184.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#14161a">pattern</text>
+<rect x="762" y="142" width="98" height="62" rx="7" fill="#9c36b5" stroke="none" stroke-width="1.5"/>
+<text x="811.0" y="177.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">Undo</text>
+<circle cx="896" cy="89.0" r="11" fill="#4a505a"/><text x="896" y="93.0" text-anchor="middle" font-size="13" fill="#fff">›</text>
+<text x="918" y="87.0" font-size="10" fill="#8b949e">previous</text>
+<text x="918" y="99.0" font-size="10" fill="#8b949e">track</text>
+<circle cx="896" cy="173.0" r="11" fill="#4a505a"/><text x="896" y="177.0" text-anchor="middle" font-size="13" fill="#fff">›</text>
+<text x="918" y="171.0" font-size="10" fill="#8b949e">next</text>
+<text x="918" y="183.0" font-size="10" fill="#8b949e">track</text>
+<text x="20" y="240" font-size="11" fill="#8b949e">A pad lights white while you hold it. The encoder moves the cursor.</text>
+</svg>

@@ -4,13 +4,33 @@ Most controls on the keyboard do something different depending on a few **modes*
 page explains the modes and how they depend on each other. The other pages then describe
 the details.
 
+## The panel
+
+![Simplified drawing of the Oxygen Pro 49 with numbered control groups](img/keyboard.svg)
+
+*Simplified drawing, not to scale. The three red buttons above Shift, the Note Repeat button,
+the wheels, the octave buttons and the keys are not used by the tool.*
+
+| # | Group | Described in |
+|---|---|---|
+| 1 | **Faders**: 8 tracks and the master | [Faders](controls.md#faders) |
+| 2 | **Mixer buttons**: the 8 red buttons under the faders | [Mixer buttons](controls.md#mixer-buttons-row-below-the-faders) |
+| 3 | **Knobs** 1–8 | [Knobs](controls.md#knobs) |
+| 4 | **Bank buttons** ◄ ► | [Bank buttons](controls.md#bank-buttons) |
+| 5 | **Display and encoder** | [Encoder](controls.md#encoder-under-the-display) |
+| 6 | **Back** and **Shift** | [Back button](controls.md#back-button), [Shift pads](controls.md#shift-pads-daw-pads) |
+| 7 | **Pads**: 16, two rows of 8 | [Pads](pads.md) |
+| 8 | **The two buttons right of the pads** | [Pads](pads.md) |
+| 9 | **Transport** (rewind, forward, loop, stop, play, record) | [Transport](controls.md#transport) |
+| 10 | **MODE button** under fader 9: the mixer button mode | [Mixer buttons](controls.md#mixer-buttons-row-below-the-faders) |
+
 ## The state of the keyboard
 
 Five things decide what a control does right now:
 
 | What | Controls it changes | How you change it | Where you see it |
 |---|---|---|---|
-| **Button mode**: Rec, Select, Mute, Solo or Off | the 8 mixer buttons under the faders | the keyboard's button mode buttons | the button LEDs, and the status bar |
+| **Button mode**: Rec, Select, Mute, Solo or Off | the 8 mixer buttons under the faders | the **MODE** button under fader 9 (the LEDs next to it show the mode) | the button LEDs, and the status bar |
 | **Knob mode**: Volume, Pan, Device or Sends | the 8 knobs | **Shift + pad** (Pan, Device, Sends pads) | the blinking Shift pad, and the status bar |
 | **Pad mode**: Instrument, Edit or Pattern | the 16 pads, the encoder, and in Edit mode the knobs | **press the encoder** (a short press, without turning) | the pad colours, and the status bar |
 | **Sampler macros**: on or off | the 8 knobs, while the instrument editor shows | automatic in a Sampler tab, or a Shift pad toggle | bottom pad 4 (green) of the Shift layer, and the status bar |
@@ -38,6 +58,8 @@ flowchart TD
     D --> S[Send amount of the 8 tracks]
     D --> DV[8 parameters of the selected device]
 ```
+
+![What knobs 1 to 8 control in each mode](img/knobs-modes.svg)
 
 1. **Sampler macros** win. They are on while a Sampler tab shows (automatic), or when you
    switch them on with the toggle pad. See [Sampler macros](controls.md#sampler-macros-automatic-or-toggle).

@@ -6,6 +6,8 @@
 
 ## Faders
 
+![The 9 faders, the mixer buttons and the button modes](img/faders.svg)
+
 | Control | Action |
 |---|---|
 | Faders 1–8 | Volume (post-FX, the mixer faders) of the 8 tracks in the current bank |
@@ -17,7 +19,7 @@ Catch, waits until the fader passes the current volume.
 
 ## Mixer buttons (row below the faders)
 
-You choose the button mode on the keyboard. The status bar shows it, for example
+You choose the button mode with the **MODE** button under fader 9. The status bar shows it, for example
 *buttons: mute*. Each LED shows **only** the state of that mode, for the 8 tracks in
 the bank, including changes made with the mouse or undo.
 
@@ -42,6 +44,8 @@ encoder to switch views.
 The knobs are not in a knob mode in two cases: in **edit mode** they edit the pattern,
 and while the **Sampler macros** are on they are the instrument macros. Choosing a
 knob mode (Pan, Device or Sends) switches the macros off.
+
+![What knobs 1 to 8 control in each mode](img/knobs-modes.svg)
 
 | Mode | Knobs 1–8 control |
 |---|---|
@@ -186,6 +190,8 @@ view. To get to the Sampler, turn the encoder through the views.
 
 With **Shift**, the bottom row of pads has fixed DAW functions. **Shift + bank ►**
 locks this layout ("lock DAW pads"), so you don't have to hold Shift.
+
+![Shift layer: knob mode pads, the Sampler macros toggle, and the DAW shortcuts](img/pads-shift.svg)
 
 | Pad (bottom row, left → right) | Sends | Action in Renoise | Colour |
 |---|---|---|---|

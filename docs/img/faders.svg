@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1010 554" width="1010" height="554" role="img" aria-labelledby="t" font-family="DejaVu Sans, Verdana, sans-serif">
+<title id="t">Faders and mixer buttons: the 8 tracks of the bank, the master, and the button modes</title>
+<rect width="1010" height="554" rx="10" fill="#14161a"/>
+<text x="20" y="34" font-size="18" font-weight="bold" fill="#cdd9e5">Faders and mixer buttons</text>
+<rect x="364" y="62" width="22" height="104" rx="4" fill="#0d0f12"/>
+<rect x="372.5" y="68" width="5" height="92" rx="2" fill="#444c56"/>
+<rect x="362" y="74" width="26" height="12" rx="3" fill="#8b949e"/>
+<text x="375" y="58" text-anchor="middle" font-size="12" font-weight="bold" fill="#8b949e">1</text>
+<rect x="434" y="62" width="22" height="104" rx="4" fill="#0d0f12"/>
+<rect x="442.5" y="68" width="5" height="92" rx="2" fill="#444c56"/>
+<rect x="432" y="103" width="26" height="12" rx="3" fill="#8b949e"/>
+<text x="445" y="58" text-anchor="middle" font-size="12" font-weight="bold" fill="#8b949e">2</text>
+<rect x="504" y="62" width="22" height="104" rx="4" fill="#0d0f12"/>
+<rect x="512.5" y="68" width="5" height="92" rx="2" fill="#444c56"/>
+<rect x="502" y="132" width="26" height="12" rx="3" fill="#8b949e"/>
+<text x="515" y="58" text-anchor="middle" font-size="12" font-weight="bold" fill="#8b949e">3</text>
+<rect x="574" y="62" width="22" height="104" rx="4" fill="#0d0f12"/>
+<rect x="582.5" y="68" width="5" height="92" rx="2" fill="#444c56"/>
+<rect x="572" y="99" width="26" height="12" rx="3" fill="#8b949e"/>
+<text x="585" y="58" text-anchor="middle" font-size="12" font-weight="bold" fill="#8b949e">4</text>
+<rect x="644" y="62" width="22" height="104" rx="4" fill="#0d0f12"/>
+<rect x="652.5" y="68" width="5" height="92" rx="2" fill="#444c56"/>
+<rect x="642" y="128" width="26" height="12" rx="3" fill="#8b949e"/>
+<text x="655" y="58" text-anchor="middle" font-size="12" font-weight="bold" fill="#8b949e">5</text>
+<rect x="714" y="62" width="22" height="104" rx="4" fill="#0d0f12"/>
+<rect x="722.5" y="68" width="5" height="92" rx="2" fill="#444c56"/>
+<rect x="712" y="95" width="26" height="12" rx="3" fill="#8b949e"/>
+<text x="725" y="58" text-anchor="middle" font-size="12" font-weight="bold" fill="#8b949e">6</text>
+<rect x="784" y="62" width="22" height="104" rx="4" fill="#0d0f12"/>
+<rect x="792.5" y="68" width="5" height="92" rx="2" fill="#444c56"/>
+<rect x="782" y="124" width="26" height="12" rx="3" fill="#8b949e"/>
+<text x="795" y="58" text-anchor="middle" font-size="12" font-weight="bold" fill="#8b949e">7</text>
+<rect x="854" y="62" width="22" height="104" rx="4" fill="#0d0f12"/>
+<rect x="862.5" y="68" width="5" height="92" rx="2" fill="#444c56"/>
+<rect x="852" y="91" width="26" height="12" rx="3" fill="#8b949e"/>
+<text x="865" y="58" text-anchor="middle" font-size="12" font-weight="bold" fill="#8b949e">8</text>
+<rect x="924" y="62" width="22" height="104" rx="4" fill="#0d0f12"/>
+<rect x="932.5" y="68" width="5" height="92" rx="2" fill="#444c56"/>
+<rect x="922" y="120" width="26" height="12" rx="3" fill="#8b949e"/>
+<text x="935" y="58" text-anchor="middle" font-size="12" font-weight="bold" fill="#8b949e">9</text>
+<text x="20" y="104" font-size="13" font-weight="bold" fill="#cdd9e5">Faders 1–8</text>
+<text x="20" y="121" font-size="11" fill="#8b949e">volume of the 8 tracks of</text>
+<text x="20" y="135" font-size="11" fill="#8b949e">the current bank</text>
+<text x="935" y="182" text-anchor="middle" font-size="11" fill="#cdd9e5">fader 9: master</text>
+<rect x="360" y="196" width="30" height="20" rx="4" fill="#e03131"/>
+<rect x="430" y="196" width="30" height="20" rx="4" fill="#e03131"/>
+<rect x="500" y="196" width="30" height="20" rx="4" fill="#e03131"/>
+<rect x="570" y="196" width="30" height="20" rx="4" fill="#e03131"/>
+<rect x="640" y="196" width="30" height="20" rx="4" fill="#e03131"/>
+<rect x="710" y="196" width="30" height="20" rx="4" fill="#e03131"/>
+<rect x="780" y="196" width="30" height="20" rx="4" fill="#e03131"/>
+<rect x="850" y="196" width="30" height="20" rx="4" fill="#e03131"/>
+<rect x="920" y="196" width="30" height="20" rx="4" fill="#4a505a"/>
+<text x="20" y="206" font-size="13" font-weight="bold" fill="#cdd9e5">Mixer buttons 1–8</text>
+<text x="20" y="223" font-size="11" fill="#8b949e">their job depends on the button mode</text>
+<text x="935" y="232" text-anchor="middle" font-size="12" font-weight="bold" fill="#cdd9e5">MODE</text>
+<text x="935" y="246" text-anchor="middle" font-size="10" fill="#8b949e">chooses the mode</text>
+<rect x="12" y="248" width="986" height="1" fill="#444c56"/>
+<rect x="12" y="262" width="986" height="40" rx="6" fill="#22262c"/>
+<text x="28" y="279" font-size="13" font-weight="bold" fill="#cdd9e5">Rec</text>
+<text x="86" y="277" font-size="10.5" fill="#cdd9e5">press: select the track and toggle edit mode</text>
+<text x="86" y="292" font-size="10.5" fill="#8b949e">LED lit when: the track is selected and edit mode is on</text>
+<circle cx="375" cy="279" r="9" fill="#3a2124"/>
+<circle cx="445" cy="279" r="9" fill="#3a2124"/>
+<circle cx="515" cy="279" r="9" fill="#ff6b6b" stroke="#ffa8a8" stroke-width="2"/>
+<circle cx="585" cy="279" r="9" fill="#3a2124"/>
+<circle cx="655" cy="279" r="9" fill="#3a2124"/>
+<circle cx="725" cy="279" r="9" fill="#3a2124"/>
+<circle cx="795" cy="279" r="9" fill="#3a2124"/>
+<circle cx="865" cy="279" r="9" fill="#3a2124"/>
+<rect x="12" y="308" width="986" height="40" rx="6" fill="#22262c"/>
+<text x="28" y="325" font-size="13" font-weight="bold" fill="#cdd9e5">Select</text>
+<text x="86" y="323" font-size="10.5" fill="#cdd9e5">press: select the track</text>
+<text x="86" y="338" font-size="10.5" fill="#8b949e">LED lit when: the track is selected</text>
+<circle cx="375" cy="325" r="9" fill="#3a2124"/>
+<circle cx="445" cy="325" r="9" fill="#3a2124"/>
+<circle cx="515" cy="325" r="9" fill="#ff6b6b" stroke="#ffa8a8" stroke-width="2"/>
+<circle cx="585" cy="325" r="9" fill="#3a2124"/>
+<circle cx="655" cy="325" r="9" fill="#3a2124"/>
+<circle cx="725" cy="325" r="9" fill="#3a2124"/>
+<circle cx="795" cy="325" r="9" fill="#3a2124"/>
+<circle cx="865" cy="325" r="9" fill="#3a2124"/>
+<rect x="12" y="354" width="986" height="40" rx="6" fill="#22262c"/>
+<text x="28" y="371" font-size="13" font-weight="bold" fill="#cdd9e5">Mute</text>
+<text x="86" y="369" font-size="10.5" fill="#cdd9e5">press: mute / unmute the track</text>
+<text x="86" y="384" font-size="10.5" fill="#8b949e">LED lit when: the track is muted</text>
+<circle cx="375" cy="371" r="9" fill="#3a2124"/>
+<circle cx="445" cy="371" r="9" fill="#ff6b6b" stroke="#ffa8a8" stroke-width="2"/>
+<circle cx="515" cy="371" r="9" fill="#3a2124"/>
+<circle cx="585" cy="371" r="9" fill="#3a2124"/>
+<circle cx="655" cy="371" r="9" fill="#ff6b6b" stroke="#ffa8a8" stroke-width="2"/>
+<circle cx="725" cy="371" r="9" fill="#3a2124"/>
+<circle cx="795" cy="371" r="9" fill="#3a2124"/>
+<circle cx="865" cy="371" r="9" fill="#3a2124"/>
+<rect x="12" y="400" width="986" height="40" rx="6" fill="#22262c"/>
+<text x="28" y="417" font-size="13" font-weight="bold" fill="#cdd9e5">Solo</text>
+<text x="86" y="415" font-size="10.5" fill="#cdd9e5">press: solo / unsolo the track</text>
+<text x="86" y="430" font-size="10.5" fill="#8b949e">LED lit when: the track is soloed</text>
+<circle cx="375" cy="417" r="9" fill="#3a2124"/>
+<circle cx="445" cy="417" r="9" fill="#3a2124"/>
+<circle cx="515" cy="417" r="9" fill="#3a2124"/>
+<circle cx="585" cy="417" r="9" fill="#ff6b6b" stroke="#ffa8a8" stroke-width="2"/>
+<circle cx="655" cy="417" r="9" fill="#3a2124"/>
+<circle cx="725" cy="417" r="9" fill="#3a2124"/>
+<circle cx="795" cy="417" r="9" fill="#3a2124"/>
+<circle cx="865" cy="417" r="9" fill="#3a2124"/>
+<rect x="12" y="446" width="986" height="40" rx="6" fill="#22262c"/>
+<text x="28" y="463" font-size="13" font-weight="bold" fill="#cdd9e5">Off</text>
+<text x="86" y="461" font-size="10.5" fill="#cdd9e5">press: nothing</text>
+<text x="86" y="476" font-size="10.5" fill="#8b949e">LED lit when: never</text>
+<circle cx="375" cy="463" r="9" fill="#3a2124"/>
+<circle cx="445" cy="463" r="9" fill="#3a2124"/>
+<circle cx="515" cy="463" r="9" fill="#3a2124"/>
+<circle cx="585" cy="463" r="9" fill="#3a2124"/>
+<circle cx="655" cy="463" r="9" fill="#3a2124"/>
+<circle cx="725" cy="463" r="9" fill="#3a2124"/>
+<circle cx="795" cy="463" r="9" fill="#3a2124"/>
+<circle cx="865" cy="463" r="9" fill="#3a2124"/>
+<text x="935" y="279" text-anchor="middle" font-size="10" fill="#8b949e">example</text>
+<text x="20" y="510" font-size="11" fill="#8b949e">The buttons and LEDs belong to the 8 tracks of the current bank. The bank buttons ◄ ► move to the next 8 tracks.</text>
+<text x="20" y="528" font-size="11" fill="#8b949e">The master is not in a bank: it has fader 9. The status bar shows the mode, for example “buttons: mute”.</text>
+</svg>
