@@ -1,5 +1,7 @@
 # Oxygen Pro for Renoise
 
+[![checks](https://github.com/pvlierop/oxygen-pro-renoise/actions/workflows/ci.yml/badge.svg)](https://github.com/pvlierop/oxygen-pro-renoise/actions/workflows/ci.yml)
+
 A control surface for [Renoise](https://www.renoise.com) and the **M-Audio Oxygen Pro**
 keyboard: faders, knobs, mixer buttons with LED feedback, transport, and pads that
 play notes, edit the pattern or launch patterns, plus device control.

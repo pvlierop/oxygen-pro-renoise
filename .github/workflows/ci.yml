@@ -1,0 +1,32 @@
+name: checks
+
+# The same checks as tests/run.sh on your own machine: syntax, globals, manifest,
+# docs links and the tests. Then the package is built, to be sure that works too.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install the tools the checks need
+        run: sudo apt-get update && sudo apt-get install -y lua5.1 luajit zip
+
+      - name: Checks and tests
+        run: tests/run.sh
+
+      - name: Build the package
+        run: ./build.sh
+
+      - name: Keep the package for download
+        uses: actions/upload-artifact@v4
+        with:
+          name: oxygen-pro-xrnx
+          path: dist/*.xrnx

@@ -85,3 +85,20 @@ Writing a test: add a `{ "name", function(env, mock) ... end }` entry to a
 
 [Index](README.md) · [Getting started](getting-started.md) · [How it fits together](concepts.md) · [Cheat sheet](cheatsheet.md) · [Controls](controls.md) · [Pads](pads.md) · [Reference](reference.md) · [Development](development.md)
 
+## Checks on GitHub and releases
+
+Two workflows in `.github/workflows/`:
+
+| Workflow | Runs | Does |
+|---|---|---|
+| `ci.yml` | on every push to `main` and every pull request | the same checks as `tests/run.sh` (syntax, globals, manifest, docs links, tests), then `./build.sh`. The package is kept as a download on the run page. |
+| `release.yml` | when you push a tag that starts with `v` | builds the `.xrnx` and puts it on a GitHub release, with the matching section of `CHANGELOG.md` as the notes |
+
+To make a release:
+
+1. Set `<Version>` in `manifest.xml` and add the section to `CHANGELOG.md` (`## 0.81`), in a pull
+   request. Merge it.
+2. On `main`: `git tag v0.81 && git push origin v0.81`.
+
+The tag must match `<Version>`: `v0.81` needs `<Version>0.81</Version>`, or the workflow stops.
+

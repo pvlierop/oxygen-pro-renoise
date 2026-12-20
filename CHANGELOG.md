@@ -7,6 +7,9 @@ Versions 0.1 to 0.26 are summarised from notes and are less detailed.
 
 ## 0.80
 
+- **GitHub Actions.** `ci.yml` runs all the checks on every push to `main` and every pull request.
+  `release.yml` builds the `.xrnx` and makes a GitHub release when a `v...` tag is pushed. A
+  checks badge is at the top of the README. How to release: see *Development*.
 - The README says that the tool was made with the help of an AI coding assistant (Kiro).
 - **Manifest completed** for the Renoise tools page: a valid category (*Control, Hardware, MIDI*; the old
   one was not on Renoise's list), a short description first, the author with a contact link, the platforms

@@ -1,0 +1,46 @@
+name: release
+
+# Push a tag such as v0.80 and this builds the .xrnx and puts it on a GitHub release.
+# The tag must match <Version> in manifest.xml. The release notes are the matching
+# section of CHANGELOG.md.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install the tools the checks need
+        run: sudo apt-get update && sudo apt-get install -y lua5.1 luajit zip
+
+      - name: The tag must match the version in manifest.xml
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          version="$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' manifest.xml)"
+          if [ "$tag" != "$version" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match manifest version $version" >&2
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_ENV"
+
+      - name: Build (runs all the checks first)
+        run: ./build.sh
+
+      - name: Release notes from the changelog
+        run: |
+          awk -v v="$version" '/^## /{ p = (($2 "") == (v "")) } p' CHANGELOG.md | tail -n +2 > notes.md
+          if [ ! -s notes.md ]; then echo "See CHANGELOG.md." > notes.md; fi
+
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/*.xrnx \
+            --title "Oxygen Pro for Renoise $version" \
+            --notes-file notes.md
