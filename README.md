@@ -88,6 +88,7 @@ The AI wrote most of the code, the tests and the documentation. The author set t
 design, tried every change on a real Oxygen Pro 49 (Linux and macOS), and decides what is released.
 The automatic tests check the logic without the keyboard; how the keyboard itself behaves was
 checked by hand. If you find a bug, please [open an issue](https://github.com/pvlierop/oxygen-pro-renoise/issues).
+Notes for AI assistants and new contributors (layout, rules, decisions) are in [AGENTS.md](AGENTS.md).
 
 ## Credits
 
