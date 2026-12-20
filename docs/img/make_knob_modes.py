@@ -11,13 +11,12 @@ ROWS = [   # (mode label, sub label, colour, 8 cells)
      [f"macro {i}" for i in range(1, 9)]),
     ("Edit mode", "encoder press", "red",
      ["note", "instrument", "volume", "panning", "delay", "effect", "effect\namount", "column"]),
-    ("Volume", "", "white", [f"track {i}" for i in range(1, 9)]),
     ("Pan", "Shift + Pan pad", "cyan", [f"track {i}" for i in range(1, 9)]),
     ("Sends", "Shift + Sends pad", "magenta", [f"send of\ntrack {i}" for i in range(1, 9)]),
     ("Device", "Shift + Device pad", "blue", [f"parameter {i}" for i in range(1, 9)]),
 ]
 LEFT, CW, RH, TOP = 190, 100, 50, 84
-H = TOP + len(ROWS) * RH + 70
+H = TOP + len(ROWS) * RH + 88
 
 def esc(s): return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
@@ -47,7 +46,8 @@ for r, (label, sub, colour, cells) in enumerate(ROWS):
 y = TOP + len(ROWS) * RH + 6
 for k, line in enumerate((
         "The first row that applies wins: Sampler macros, then edit mode, then the knob mode you chose with Shift + pad.",
-        "Volume, Pan and Sends control the 8 tracks of the current bank. Device controls the selected device (8 parameters per page; pages with Back + bottom pads).")):
+        "Pan and Sends control the 8 tracks of the current bank. Device controls the selected device (8 parameters per page; pages with Back + bottom pads).",
+        "Volume is not a knob mode: the faders control the volume.")):
     o.append(f'<text x="20" y="{y + 12 + k*18}" font-size="11" fill="{MUTED}">{esc(line)}</text>')
 o.append("</svg>")
 path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "knobs-modes.svg")

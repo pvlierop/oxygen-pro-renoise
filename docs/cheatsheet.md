@@ -36,7 +36,7 @@ details are in [Controls](controls.md), [Pads](pads.md) and [How it fits togethe
 |---|---|
 | **Sampler macros** on | macro 1 … 8 of the selected instrument |
 | **Edit mode** | note · instrument · volume · panning · delay · effect command · effect amount · column |
-| knob mode **Volume** / **Pan** / **Sends** | that value of the 8 tracks in the bank |
+| knob mode **Pan** / **Sends** | pan / send amount of the 8 tracks in the bank |
 | knob mode **Device** | 8 parameters of the selected device (page: **Back + bottom pads**) |
 
 Pan, Device and Sends switch the macros off. Takeover (Catch by default): a knob acts once it

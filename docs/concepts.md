@@ -31,7 +31,7 @@ Five things decide what a control does right now:
 | What | Controls it changes | How you change it | Where you see it |
 |---|---|---|---|
 | **Button mode**: Rec, Select, Mute, Solo or Off | the 8 mixer buttons under the faders | the **MODE** button under fader 9 (the LEDs next to it show the mode) | the button LEDs, and the status bar |
-| **Knob mode**: Volume, Pan, Device or Sends | the 8 knobs | **Shift + pad** (Pan, Device, Sends pads) | the blinking Shift pad, and the status bar |
+| **Knob mode**: Pan, Device or Sends | the 8 knobs | **Shift + pad** (Pan, Device, Sends pads) | the blinking Shift pad, and the status bar |
 | **Pad mode**: Instrument, Edit or Pattern | the 16 pads, the encoder, and in Edit mode the knobs | **press the encoder** (a short press, without turning) | the pad colours, and the status bar |
 | **Sampler macros**: on or off | the 8 knobs, while the instrument editor shows | automatic in a Sampler tab, or a Shift pad toggle | bottom pad 4 (green) of the Shift layer, and the status bar |
 | **Layer**: normal, **Back** held, or **Shift** | the 16 pads | hold the **Back** button, or **Shift** (or lock it with Shift + bank ►) | the pad colours |
@@ -53,7 +53,6 @@ flowchart TD
     B -- no --> C{Pad mode is Edit?}
     C -- yes --> E[Edits the note at the cursor:<br/>note, instrument, volume, pan, delay, effects]
     C -- no --> D{Knob mode}
-    D --> V[Volume of the 8 tracks]
     D --> P[Pan of the 8 tracks]
     D --> S[Send amount of the 8 tracks]
     D --> DV[8 parameters of the selected device]
@@ -64,7 +63,7 @@ flowchart TD
 1. **Sampler macros** win. They are on while a Sampler tab shows (automatic), or when you
    switch them on with the toggle pad. See [Sampler macros](controls.md#sampler-macros-automatic-or-toggle).
 2. Otherwise **Edit mode** wins: the knobs edit the pattern at the cursor.
-3. Otherwise the **knob mode** decides: Volume, Pan, Sends or Device.
+3. Otherwise the **knob mode** decides: Pan, Sends or Device.
 
 Pressing **Pan, Device or Sends** switches the Sampler macros off. In Edit mode the knob
 mode you pick is remembered and returns when you leave Edit mode (*Knobs: Edit (then Pan)*).

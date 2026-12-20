@@ -5,6 +5,12 @@ are the `<Version>` in `manifest.xml`. Dates were not recorded.
 
 Versions 0.1 to 0.26 are summarised from notes and are less detailed.
 
+## 0.81
+
+- Docs: the **Volume** knob mode is gone from the knob picture and the pages. The keyboard has no pad
+  for it (only Pan, Device and Sends), and the faders are the volume controls. The code still accepts
+  CC 83, but nothing on the keyboard sends it.
+
 ## 0.80
 
 - **GitHub Actions.** `ci.yml` runs all the checks on every push to `main` and every pull request.

@@ -17,7 +17,8 @@ com.bitwig.extensions.controllers.maudio.oxygenpro sources):
                                               keyboard alternates 127/0)
   Mixer button LEDs CC 32-39, ch 1, 127/0  -> sent by this tool
   Button mode       CC 57 off, 58 rec, 59 select, 60 mute, 61 solo (ch 16)
-  Knob mode         CC 83 volume, 85 pan, 86 device, 87 sends (ch 16)
+  Knob mode         CC 85 pan, 86 device, 87 sends (ch 16); CC 83 = volume is
+                    accepted too, but no pad of the keyboard sends it
   Bank left/right   CC 110 / 111, ch 1, 127 = pressed, 0 = released
                     -> previous/next bank of 8 tracks (selects its first track)
   Transport         CC 114 loop, 115 rewind, 116 forward, 117 stop,
@@ -95,7 +96,6 @@ Knob modes (all with soft takeover, the knobs are absolute):
           (editor attached); with a detached instrument editor, and inside
           a tab, a Shift layer pad (CC 0: top row or bottom pad 4) toggles
           them. Pan / Device / Sends switch them off. Wins over edit mode.
-  volume  post-FX volume of the 8 tracks in the bank
   pan     post-FX panning of the 8 tracks in the bank
   sends   "Amount" of the first send device on each of the 8 tracks
   device  parameters 1-8 of the selected device in the DSP chain (the first

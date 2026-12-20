@@ -3,7 +3,7 @@
   <!-- REQUIRED -->
   <Id>com.pvlierop.OxygenPro</Id>
   <ApiVersion>6.2</ApiVersion>
-  <Version>0.80</Version>
+  <Version>0.81</Version>
   <Author>pvlierop [https://github.com/pvlierop/oxygen-pro-renoise/issues]</Author>
   <Name>Oxygen Pro</Name>
   <!-- OPTIONAL -->

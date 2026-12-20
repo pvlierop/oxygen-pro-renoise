@@ -52,7 +52,6 @@ knob mode (Pan, Device or Sends) switches the macros off.
 | **Sampler macros** (automatic or toggle, see below) | the selected instrument's **8 macros**: the row of knobs at the top of the instrument editor, knob 1 = macro 1 … knob 8 = macro 8. With pick-up; the status bar shows the macro's name and value, e.g. *click from: 25.0*. They win over edit mode. |
 | **Edit mode** (encoder press) | the note column at the cursor, whatever the knob mode. See [Edit mode](pads.md#edit-mode-pattern-editing). |
 | **Device** | parameters of the selected device in the track's DSP chain, 8 per page. Change the page with **Back + bottom pads**. When no device is selected (a track you haven't looked at), the tool selects the **first effect** when you press Device, twist a knob, pick a page or use Back + turn. A track's first device is its Mixer device, so the first effect is the second one; with no effect the Mixer device is used. |
-| **Volume** | volume of the 8 tracks in the bank |
 | **Pan** | panning of the 8 tracks in the bank |
 | **Sends** | *Amount* of the first send device on each of the 8 tracks |
 

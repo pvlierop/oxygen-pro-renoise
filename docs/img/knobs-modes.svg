@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 454" width="1000" height="454" role="img" aria-labelledby="t" font-family="DejaVu Sans, Verdana, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 422" width="1000" height="422" role="img" aria-labelledby="t" font-family="DejaVu Sans, Verdana, sans-serif">
 <title id="t">What the 8 knobs control in each mode</title>
-<rect width="1000" height="454" rx="10" fill="#14161a"/>
+<rect width="1000" height="422" rx="10" fill="#14161a"/>
 <text x="20" y="34" font-size="18" font-weight="bold" fill="#cdd9e5">What knobs 1 to 8 control</text>
 <circle cx="240.0" cy="62" r="11" fill="#6e7681"/><line x1="240.0" y1="62" x2="244.0" y2="55" stroke="#14161a" stroke-width="3" stroke-linecap="round"/>
 <text x="260.0" y="66" font-size="12" font-weight="bold" fill="#8b949e">1</text>
@@ -45,8 +45,9 @@
 <text x="840.0" y="166" text-anchor="middle" font-size="12" fill="#cdd9e5">amount</text>
 <text x="940.0" y="159" text-anchor="middle" font-size="12" fill="#cdd9e5">column</text>
 <rect x="12" y="184" width="976" height="44" rx="6" fill="#22262c"/>
-<rect x="12" y="184" width="8" height="44" rx="3" fill="#f1f3f5"/>
-<text x="34" y="211" font-size="13" font-weight="bold" fill="#cdd9e5">Volume</text>
+<rect x="12" y="184" width="8" height="44" rx="3" fill="#15aabf"/>
+<text x="34" y="203" font-size="13" font-weight="bold" fill="#cdd9e5">Pan</text>
+<text x="34" y="216" font-size="10" fill="#8b949e">Shift + Pan pad</text>
 <text x="240.0" y="209" text-anchor="middle" font-size="12" fill="#cdd9e5">track 1</text>
 <text x="340.0" y="209" text-anchor="middle" font-size="12" fill="#cdd9e5">track 2</text>
 <text x="440.0" y="209" text-anchor="middle" font-size="12" fill="#cdd9e5">track 3</text>
@@ -56,49 +57,38 @@
 <text x="840.0" y="209" text-anchor="middle" font-size="12" fill="#cdd9e5">track 7</text>
 <text x="940.0" y="209" text-anchor="middle" font-size="12" fill="#cdd9e5">track 8</text>
 <rect x="12" y="234" width="976" height="44" rx="6" fill="#22262c"/>
-<rect x="12" y="234" width="8" height="44" rx="3" fill="#15aabf"/>
-<text x="34" y="253" font-size="13" font-weight="bold" fill="#cdd9e5">Pan</text>
-<text x="34" y="266" font-size="10" fill="#8b949e">Shift + Pan pad</text>
-<text x="240.0" y="259" text-anchor="middle" font-size="12" fill="#cdd9e5">track 1</text>
-<text x="340.0" y="259" text-anchor="middle" font-size="12" fill="#cdd9e5">track 2</text>
-<text x="440.0" y="259" text-anchor="middle" font-size="12" fill="#cdd9e5">track 3</text>
-<text x="540.0" y="259" text-anchor="middle" font-size="12" fill="#cdd9e5">track 4</text>
-<text x="640.0" y="259" text-anchor="middle" font-size="12" fill="#cdd9e5">track 5</text>
-<text x="740.0" y="259" text-anchor="middle" font-size="12" fill="#cdd9e5">track 6</text>
-<text x="840.0" y="259" text-anchor="middle" font-size="12" fill="#cdd9e5">track 7</text>
-<text x="940.0" y="259" text-anchor="middle" font-size="12" fill="#cdd9e5">track 8</text>
+<rect x="12" y="234" width="8" height="44" rx="3" fill="#d6336c"/>
+<text x="34" y="253" font-size="13" font-weight="bold" fill="#cdd9e5">Sends</text>
+<text x="34" y="266" font-size="10" fill="#8b949e">Shift + Sends pad</text>
+<text x="240.0" y="253" text-anchor="middle" font-size="12" fill="#cdd9e5">send of</text>
+<text x="240.0" y="266" text-anchor="middle" font-size="12" fill="#cdd9e5">track 1</text>
+<text x="340.0" y="253" text-anchor="middle" font-size="12" fill="#cdd9e5">send of</text>
+<text x="340.0" y="266" text-anchor="middle" font-size="12" fill="#cdd9e5">track 2</text>
+<text x="440.0" y="253" text-anchor="middle" font-size="12" fill="#cdd9e5">send of</text>
+<text x="440.0" y="266" text-anchor="middle" font-size="12" fill="#cdd9e5">track 3</text>
+<text x="540.0" y="253" text-anchor="middle" font-size="12" fill="#cdd9e5">send of</text>
+<text x="540.0" y="266" text-anchor="middle" font-size="12" fill="#cdd9e5">track 4</text>
+<text x="640.0" y="253" text-anchor="middle" font-size="12" fill="#cdd9e5">send of</text>
+<text x="640.0" y="266" text-anchor="middle" font-size="12" fill="#cdd9e5">track 5</text>
+<text x="740.0" y="253" text-anchor="middle" font-size="12" fill="#cdd9e5">send of</text>
+<text x="740.0" y="266" text-anchor="middle" font-size="12" fill="#cdd9e5">track 6</text>
+<text x="840.0" y="253" text-anchor="middle" font-size="12" fill="#cdd9e5">send of</text>
+<text x="840.0" y="266" text-anchor="middle" font-size="12" fill="#cdd9e5">track 7</text>
+<text x="940.0" y="253" text-anchor="middle" font-size="12" fill="#cdd9e5">send of</text>
+<text x="940.0" y="266" text-anchor="middle" font-size="12" fill="#cdd9e5">track 8</text>
 <rect x="12" y="284" width="976" height="44" rx="6" fill="#22262c"/>
-<rect x="12" y="284" width="8" height="44" rx="3" fill="#d6336c"/>
-<text x="34" y="303" font-size="13" font-weight="bold" fill="#cdd9e5">Sends</text>
-<text x="34" y="316" font-size="10" fill="#8b949e">Shift + Sends pad</text>
-<text x="240.0" y="303" text-anchor="middle" font-size="12" fill="#cdd9e5">send of</text>
-<text x="240.0" y="316" text-anchor="middle" font-size="12" fill="#cdd9e5">track 1</text>
-<text x="340.0" y="303" text-anchor="middle" font-size="12" fill="#cdd9e5">send of</text>
-<text x="340.0" y="316" text-anchor="middle" font-size="12" fill="#cdd9e5">track 2</text>
-<text x="440.0" y="303" text-anchor="middle" font-size="12" fill="#cdd9e5">send of</text>
-<text x="440.0" y="316" text-anchor="middle" font-size="12" fill="#cdd9e5">track 3</text>
-<text x="540.0" y="303" text-anchor="middle" font-size="12" fill="#cdd9e5">send of</text>
-<text x="540.0" y="316" text-anchor="middle" font-size="12" fill="#cdd9e5">track 4</text>
-<text x="640.0" y="303" text-anchor="middle" font-size="12" fill="#cdd9e5">send of</text>
-<text x="640.0" y="316" text-anchor="middle" font-size="12" fill="#cdd9e5">track 5</text>
-<text x="740.0" y="303" text-anchor="middle" font-size="12" fill="#cdd9e5">send of</text>
-<text x="740.0" y="316" text-anchor="middle" font-size="12" fill="#cdd9e5">track 6</text>
-<text x="840.0" y="303" text-anchor="middle" font-size="12" fill="#cdd9e5">send of</text>
-<text x="840.0" y="316" text-anchor="middle" font-size="12" fill="#cdd9e5">track 7</text>
-<text x="940.0" y="303" text-anchor="middle" font-size="12" fill="#cdd9e5">send of</text>
-<text x="940.0" y="316" text-anchor="middle" font-size="12" fill="#cdd9e5">track 8</text>
-<rect x="12" y="334" width="976" height="44" rx="6" fill="#22262c"/>
-<rect x="12" y="334" width="8" height="44" rx="3" fill="#1c4fd7"/>
-<text x="34" y="353" font-size="13" font-weight="bold" fill="#cdd9e5">Device</text>
-<text x="34" y="366" font-size="10" fill="#8b949e">Shift + Device pad</text>
-<text x="240.0" y="359" text-anchor="middle" font-size="12" fill="#cdd9e5">parameter 1</text>
-<text x="340.0" y="359" text-anchor="middle" font-size="12" fill="#cdd9e5">parameter 2</text>
-<text x="440.0" y="359" text-anchor="middle" font-size="12" fill="#cdd9e5">parameter 3</text>
-<text x="540.0" y="359" text-anchor="middle" font-size="12" fill="#cdd9e5">parameter 4</text>
-<text x="640.0" y="359" text-anchor="middle" font-size="12" fill="#cdd9e5">parameter 5</text>
-<text x="740.0" y="359" text-anchor="middle" font-size="12" fill="#cdd9e5">parameter 6</text>
-<text x="840.0" y="359" text-anchor="middle" font-size="12" fill="#cdd9e5">parameter 7</text>
-<text x="940.0" y="359" text-anchor="middle" font-size="12" fill="#cdd9e5">parameter 8</text>
-<text x="20" y="402" font-size="11" fill="#8b949e">The first row that applies wins: Sampler macros, then edit mode, then the knob mode you chose with Shift + pad.</text>
-<text x="20" y="420" font-size="11" fill="#8b949e">Volume, Pan and Sends control the 8 tracks of the current bank. Device controls the selected device (8 parameters per page; pages with Back + bottom pads).</text>
+<rect x="12" y="284" width="8" height="44" rx="3" fill="#1c4fd7"/>
+<text x="34" y="303" font-size="13" font-weight="bold" fill="#cdd9e5">Device</text>
+<text x="34" y="316" font-size="10" fill="#8b949e">Shift + Device pad</text>
+<text x="240.0" y="309" text-anchor="middle" font-size="12" fill="#cdd9e5">parameter 1</text>
+<text x="340.0" y="309" text-anchor="middle" font-size="12" fill="#cdd9e5">parameter 2</text>
+<text x="440.0" y="309" text-anchor="middle" font-size="12" fill="#cdd9e5">parameter 3</text>
+<text x="540.0" y="309" text-anchor="middle" font-size="12" fill="#cdd9e5">parameter 4</text>
+<text x="640.0" y="309" text-anchor="middle" font-size="12" fill="#cdd9e5">parameter 5</text>
+<text x="740.0" y="309" text-anchor="middle" font-size="12" fill="#cdd9e5">parameter 6</text>
+<text x="840.0" y="309" text-anchor="middle" font-size="12" fill="#cdd9e5">parameter 7</text>
+<text x="940.0" y="309" text-anchor="middle" font-size="12" fill="#cdd9e5">parameter 8</text>
+<text x="20" y="352" font-size="11" fill="#8b949e">The first row that applies wins: Sampler macros, then edit mode, then the knob mode you chose with Shift + pad.</text>
+<text x="20" y="370" font-size="11" fill="#8b949e">Pan and Sends control the 8 tracks of the current bank. Device controls the selected device (8 parameters per page; pages with Back + bottom pads).</text>
+<text x="20" y="388" font-size="11" fill="#8b949e">Volume is not a knob mode: the faders control the volume.</text>
 </svg>
