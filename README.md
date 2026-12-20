@@ -61,6 +61,7 @@ off, or Renoise crashes when quitting. See [the manual](docs/getting-started.md#
 The full manual is in **[docs/](docs/README.md)**:
 [getting started](docs/getting-started.md) (installation, setup, settings, troubleshooting),
 [how it fits together](docs/concepts.md) (the modes and layers; read this first),
+[cheat sheet](docs/cheatsheet.md),
 [controls](docs/controls.md), [pads](docs/pads.md),
 [reference](docs/reference.md) (colours, MIDI messages) and
 [development](docs/development.md) (code layout, tests). What changed in each version is in

@@ -1,6 +1,6 @@
 # Pads
 
-[Index](README.md) · [Getting started](getting-started.md) · [How it fits together](concepts.md) · [Controls](controls.md) · [Pads](pads.md) · [Reference](reference.md) · [Development](development.md)
+[Index](README.md) · [Getting started](getting-started.md) · [How it fits together](concepts.md) · [Cheat sheet](cheatsheet.md) · [Controls](controls.md) · [Pads](pads.md) · [Reference](reference.md) · [Development](development.md)
 
 **On this page:** [Instrument mode: playing notes](#instrument-mode-playing-notes) · [Edit mode: pattern editing](#edit-mode-pattern-editing) · [Pattern mode: launching patterns](#pattern-mode-launching-patterns) · [With Back held: device control](#with-back-held-device-control)
 
@@ -238,5 +238,5 @@ second), because the keyboard's own blink always goes to white.
 
 ---
 
-[Index](README.md) · [Getting started](getting-started.md) · [How it fits together](concepts.md) · [Controls](controls.md) · [Pads](pads.md) · [Reference](reference.md) · [Development](development.md)
+[Index](README.md) · [Getting started](getting-started.md) · [How it fits together](concepts.md) · [Cheat sheet](cheatsheet.md) · [Controls](controls.md) · [Pads](pads.md) · [Reference](reference.md) · [Development](development.md)
 

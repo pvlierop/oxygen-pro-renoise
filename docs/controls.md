@@ -1,6 +1,6 @@
 # Controls
 
-[Index](README.md) · [Getting started](getting-started.md) · [How it fits together](concepts.md) · [Controls](controls.md) · [Pads](pads.md) · [Reference](reference.md) · [Development](development.md)
+[Index](README.md) · [Getting started](getting-started.md) · [How it fits together](concepts.md) · [Cheat sheet](cheatsheet.md) · [Controls](controls.md) · [Pads](pads.md) · [Reference](reference.md) · [Development](development.md)
 
 **On this page:** [Faders](#faders) · [Mixer buttons (row below the faders)](#mixer-buttons-row-below-the-faders) · [Knobs](#knobs) · [Takeover mode](#takeover-mode) · [Bank buttons](#bank-buttons) · [Encoder (under the display)](#encoder-under-the-display) · [Transport](#transport) · [Back button](#back-button) · [Shift pads (DAW pads)](#shift-pads-daw-pads) · [Status line](#status-line)
 
@@ -260,5 +260,5 @@ The short explanation after the pad mode only appears when the pad mode changes.
 
 ---
 
-[Index](README.md) · [Getting started](getting-started.md) · [How it fits together](concepts.md) · [Controls](controls.md) · [Pads](pads.md) · [Reference](reference.md) · [Development](development.md)
+[Index](README.md) · [Getting started](getting-started.md) · [How it fits together](concepts.md) · [Cheat sheet](cheatsheet.md) · [Controls](controls.md) · [Pads](pads.md) · [Reference](reference.md) · [Development](development.md)
 

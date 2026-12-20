@@ -1,6 +1,6 @@
 # Reference
 
-[Index](README.md) · [Getting started](getting-started.md) · [How it fits together](concepts.md) · [Controls](controls.md) · [Pads](pads.md) · [Reference](reference.md) · [Development](development.md)
+[Index](README.md) · [Getting started](getting-started.md) · [How it fits together](concepts.md) · [Cheat sheet](cheatsheet.md) · [Controls](controls.md) · [Pads](pads.md) · [Reference](reference.md) · [Development](development.md)
 
 ## LED colours
 
@@ -114,5 +114,5 @@ the keyboard ignores.
 
 ---
 
-[Index](README.md) · [Getting started](getting-started.md) · [How it fits together](concepts.md) · [Controls](controls.md) · [Pads](pads.md) · [Reference](reference.md) · [Development](development.md)
+[Index](README.md) · [Getting started](getting-started.md) · [How it fits together](concepts.md) · [Cheat sheet](cheatsheet.md) · [Controls](controls.md) · [Pads](pads.md) · [Reference](reference.md) · [Development](development.md)
 

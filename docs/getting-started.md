@@ -1,6 +1,6 @@
 # Getting started
 
-[Index](README.md) · [Getting started](getting-started.md) · [How it fits together](concepts.md) · [Controls](controls.md) · [Pads](pads.md) · [Reference](reference.md) · [Development](development.md)
+[Index](README.md) · [Getting started](getting-started.md) · [How it fits together](concepts.md) · [Cheat sheet](cheatsheet.md) · [Controls](controls.md) · [Pads](pads.md) · [Reference](reference.md) · [Development](development.md)
 
 **On this page:** [Installation](#installation) · [One-time setup](#one-time-setup) · [Settings window](#settings-window) · [Troubleshooting](#troubleshooting)
 
@@ -188,5 +188,5 @@ The Tools menu also has **Enabled** and **Reconnect**.
 
 ---
 
-[Index](README.md) · [Getting started](getting-started.md) · [How it fits together](concepts.md) · [Controls](controls.md) · [Pads](pads.md) · [Reference](reference.md) · [Development](development.md)
+[Index](README.md) · [Getting started](getting-started.md) · [How it fits together](concepts.md) · [Cheat sheet](cheatsheet.md) · [Controls](controls.md) · [Pads](pads.md) · [Reference](reference.md) · [Development](development.md)
 

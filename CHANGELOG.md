@@ -7,6 +7,7 @@ Versions 0.1 to 0.26 are summarised from notes and are less detailed.
 
 ## 0.80
 
+- New manual page **Cheat sheet** (`docs/cheatsheet.md`): what every control does, in short tables.
 - **Better status line.** A change of the pad mode, the knob mode or the Sampler macros now
   shows both modes on one line, for example *Pads: Edit (pads edit, encoder = cursor) |
   Knobs: Edit (then Pan)*. Before, each change showed only its own part (*knobs: pan*,
