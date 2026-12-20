@@ -41,14 +41,16 @@ Run everything from a terminal:
 tests/run.sh
 ```
 
-It runs four checks:
+It runs five checks:
 
 1. **syntax** of `main.lua` and `oxygen_pro/*.lua` (`luac5.1 -p`)
 2. **globals**: these files use no global variables except Lua's and Renoise's (a
    forgotten `local` shows up here)
-3. **docs links**: every link in `README.md` and `docs/*.md` points to a file and a
+3. **manifest**: `manifest.xml` has the required tags, valid categories, existing files, and
+   a cover and thumbnail of the right size (`tests/check_manifest.lua`)
+4. **docs links**: every link in `README.md` and `docs/*.md` points to a file and a
    heading that exist (`tests/check_docs.lua`)
-4. **tests**: all `tests/test_*.lua`, with a summary such as *57 passed, 0 failed*.
+5. **tests**: all `tests/test_*.lua`, with a summary such as *57 passed, 0 failed*.
    The exit code is 1 when something fails.
 
 Only some tests: `tests/run.sh pattern` runs the files with "pattern" in the name.

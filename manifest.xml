@@ -1,10 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <RenoiseScriptingTool doc_version="0">
-  <ApiVersion>6.2</ApiVersion>
+  <!-- REQUIRED -->
   <Id>com.pvlierop.OxygenPro</Id>
+  <ApiVersion>6.2</ApiVersion>
   <Version>0.80</Version>
-  <Author>pvlierop</Author>
+  <Author>pvlierop [https://github.com/pvlierop/oxygen-pro-renoise/issues]</Author>
   <Name>Oxygen Pro</Name>
-  <Category>Midi Controllers</Category>
-  <Description>Unofficial control surface for the M-Audio Oxygen Pro series in Renoise. Tested only on the Oxygen Pro 49. Uses the keyboard's DAW mode (same protocol as Bitwig and Ableton, switched on automatically): faders, knobs, mixer buttons with LED feedback, transport, and pads for playing, editing and launching patterns, plus device control. Not affiliated with M-Audio or inMusic.</Description>
+  <!-- OPTIONAL -->
+  <Category>Control, Hardware, MIDI</Category>
+  <Description>Unofficial control surface for the M-Audio Oxygen Pro 49: faders, knobs, pads, transport and device control. Tested only on the Oxygen Pro 49 (Linux and macOS). Uses the keyboard&apos;s DAW mode, switched on automatically. Not affiliated with M-Audio, inMusic or Renoise.</Description>
+  <Platform>Windows, Mac, Linux</Platform>
+  <License>MIT</License>
+  <LicensePath>LICENSE</LicensePath>
+  <ThumbnailPath>docs/img/thumbnail.png</ThumbnailPath>
+  <CoverPath>docs/img/cover.png</CoverPath>
+  <DocumentationPath>README.md</DocumentationPath>
+  <Homepage>https://github.com/pvlierop/oxygen-pro-renoise</Homepage>
+  <Documentation>https://github.com/pvlierop/oxygen-pro-renoise/tree/main/docs</Documentation>
+  <Repository>https://github.com/pvlierop/oxygen-pro-renoise</Repository>
 </RenoiseScriptingTool>

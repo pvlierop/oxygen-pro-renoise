@@ -2,8 +2,9 @@
 # All checks for the Oxygen Pro 49 tool:
 #   1. syntax of main.lua and oxygen_pro/*.lua (Lua 5.1, like Renoise)
 #   2. no accidental global variables in main.lua and oxygen_pro/*.lua
-#   3. the links in README.md and docs/*.md
-#   4. the tests in tests/test_*.lua (mock Renoise)
+#   3. manifest.xml (required tags, categories, images)
+#   4. the links in README.md and docs/*.md
+#   5. the tests in tests/test_*.lua (mock Renoise)
 #
 # Usage:  tests/run.sh            (from the tool folder, or any folder)
 #         tests/run.sh scene      (only test files matching "scene")
@@ -40,6 +41,9 @@ if [[ -n "$LUAC" ]]; then
 else
   echo "== syntax / globals: skipped (no luac5.1)"
 fi
+
+echo "== manifest"
+"$LUA" "$TOOL_DIR/tests/check_manifest.lua" "$TOOL_DIR"
 
 echo "== docs links"
 "$LUA" "$TOOL_DIR/tests/check_docs.lua" "$TOOL_DIR"

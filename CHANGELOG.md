@@ -7,6 +7,12 @@ Versions 0.1 to 0.26 are summarised from notes and are less detailed.
 
 ## 0.80
 
+- **Manifest completed** for the Renoise tools page: a valid category (*Control, Hardware, MIDI*; the old
+  one was not on Renoise's list), a short description first, the author with a contact link, the platforms
+  (Windows, Mac, Linux; Windows is untested), the license, the repository, homepage and documentation
+  links, and the **cover** (600x350) and **thumbnail** (120x45) pictures made by `docs/img/make_cover.py`.
+  The README says the tool needs Renoise 3.5 or newer (API 6.2).
+- `tests/run.sh` checks the manifest (required tags, valid categories, existing files, PNG sizes).
 - New manual page **Cheat sheet** (`docs/cheatsheet.md`): what every control does, in short tables.
 - **Better status line.** A change of the pad mode, the knob mode or the Sampler macros now
   shows both modes on one line, for example *Pads: Edit (pads edit, encoder = cursor) |

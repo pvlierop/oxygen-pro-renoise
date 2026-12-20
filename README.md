@@ -12,6 +12,8 @@ play notes, edit the pattern or launch patterns, plus device control.
 > The other Oxygen Pro models (25, 61, Mini) are **not supported and untested**.
 > Support for them may come later.
 >
+> **Needs:** Renoise 3.5 or newer (Lua API 6.2).
+>
 > **Tested systems:** Linux (Renoise 3.5.4) and macOS. Windows is untested.
 >
 > This is an unofficial project, not affiliated with M-Audio, inMusic or Renoise.
