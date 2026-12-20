@@ -92,14 +92,6 @@ Details and pictures: `docs/concepts.md`. In short:
 - **Takeover modes** (Immediate, Catch default, Scale) apply to faders and knobs.
 - **Status line** shows both modes: `Pads: Edit (...) | Knobs: Edit (then Pan)`.
 
-## Parked ideas
-
-- Per-tab pad functions in the Sampler (select sample, loop mode, phrases, modulation devices).
-- Sends mode on the selected track's sends instead of the 8 bank tracks.
-- Stop at the end of the pattern (needs a workaround).
-- Moving Renoise's keyboard focus when the Device button or parameter pages are used.
-- Mac and Windows: Mac is tested; Windows is not.
-
 ## Working with the owner
 
 - Short, simple English. One step at a time. For bigger changes show the plan before doing it.
