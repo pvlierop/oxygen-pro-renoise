@@ -4,6 +4,8 @@
 
 ## Code layout
 
+*Working with an AI assistant, or new to the project? [AGENTS.md](../AGENTS.md) in the repo root has the rules, the technical gotchas and the decisions behind the behaviour. `.agents/skills/` has the steps for a release and for regenerating the pictures.*
+
 `main.lua` only loads the parts and adds the menu entries. Each part is a file in
 `oxygen_pro/` that returns the names the later parts need. They load in this order, and a
 part only uses earlier ones:

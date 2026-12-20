@@ -7,6 +7,7 @@ Versions 0.1 to 0.26 are summarised from notes and are less detailed.
 
 ## 0.81
 
+- `AGENTS.md` (notes for AI assistants and contributors: layout, commands, rules, gotchas, decisions) and two project skills in `.agents/skills/` (release, regenerate the pictures).
 - Docs: the **Volume** knob mode is gone from the knob picture and the pages. The keyboard has no pad
   for it (only Pan, Device and Sends), and the faders are the volume controls. The unused volume knob
   mode (CC 83) is removed from the code too.
