@@ -83,7 +83,6 @@ local BUTTON_MODE_BY_CC = {
   [61] = "solo",
 }
 local KNOB_MODE_BY_CC = {
-  [83] = "volume",
   [85] = "pan",
   [86] = "device",
   [87] = "sends",

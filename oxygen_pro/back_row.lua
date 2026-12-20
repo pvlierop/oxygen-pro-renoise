@@ -48,7 +48,7 @@ end
 --   Pads: Edit (pads edit, encoder = cursor) | Knobs: Pan
 -- `pad_hint` (optional) is the short explanation after the pad mode.
 local PAD_NAMES = { instrument = "Instrument", edit = "Edit", pattern = "Pattern" }
-local KNOB_NAMES = { volume = "Volume", pan = "Pan", device = "Device", sends = "Sends" }
+local KNOB_NAMES = { pan = "Pan", device = "Device", sends = "Sends" }
 local function show_modes(pad_hint, note)
   local knobs
   if macros_active() then

@@ -17,8 +17,7 @@ com.bitwig.extensions.controllers.maudio.oxygenpro sources):
                                               keyboard alternates 127/0)
   Mixer button LEDs CC 32-39, ch 1, 127/0  -> sent by this tool
   Button mode       CC 57 off, 58 rec, 59 select, 60 mute, 61 solo (ch 16)
-  Knob mode         CC 85 pan, 86 device, 87 sends (ch 16); CC 83 = volume is
-                    accepted too, but no pad of the keyboard sends it
+  Knob mode         CC 85 pan, 86 device, 87 sends (ch 16)
   Bank left/right   CC 110 / 111, ch 1, 127 = pressed, 0 = released
                     -> previous/next bank of 8 tracks (selects its first track)
   Transport         CC 114 loop, 115 rewind, 116 forward, 117 stop,

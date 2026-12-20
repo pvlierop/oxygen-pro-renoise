@@ -73,7 +73,7 @@ ignores the other commands.
 | Mixer buttons 1–8 | CC 32–39, ch 1. One message per press; the keyboard alternates 127 / 0. |
 | Mixer button LEDs | CC 32–39, ch 1, 127 / 0 (sent by the tool) |
 | Button mode | CC 57 off, 58 rec, 59 select, 60 mute, 61 solo, ch 16 |
-| Knob mode | CC 85 pan, 86 device, 87 sends, ch 16 (the tool also accepts CC 83 = volume, but no pad of the keyboard sends it) |
+| Knob mode | CC 85 pan, 86 device, 87 sends, ch 16 |
 | Bank ◄ / ► | CC 110 / 111, ch 1 (127 press, 0 release) |
 | Transport | CC 114 loop, 115 <<, 116 >>, 117 stop, 118 play, 119 record, ch 1 |
 | Metronome | CC 106, ch 1 |

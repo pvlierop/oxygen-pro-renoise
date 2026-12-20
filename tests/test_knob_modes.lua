@@ -98,4 +98,12 @@ return {
     env.cc(DEVICE, 127, 16)
     env.expect(env.song.selected_track_device_index == 3, "device 3 kept")
   end },
+
+  { "there is no Volume knob mode: CC 83 does nothing, the faders are the volume", function(env)
+    press(env, PAN)
+    env.cc(83, 127, 16)
+    env.expect(env.status():find("Knobs: Pan", 1, true), "knob mode unchanged: " .. env.status())
+    env.knob(1, 64); env.knob(1, 127)
+    env.expect(env.tracks[1].postfx_panning.value == 1, "the knobs still pan")
+  end },
 }

@@ -108,9 +108,7 @@ local function handle_knob(knob, input)
   if not index then return end
   local track = song.tracks[index]
 
-  if mode == "volume" then
-    apply_control(control, "volume " .. index, track.postfx_volume, VOLUME_SCALE, input)
-  elseif mode == "pan" then
+  if mode == "pan" then
     apply_control(control, "pan " .. index, track.postfx_panning, LINEAR_SCALE, input)
   elseif mode == "sends" then
     local param = send_amount(track)
