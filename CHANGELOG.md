@@ -11,6 +11,11 @@ Versions 0.1 to 0.26 are summarised from notes and are less detailed.
   shows both modes on one line, for example *Pads: Edit (pads edit, encoder = cursor) |
   Knobs: Edit (then Pan)*. Before, each change showed only its own part (*knobs: pan*,
   *pads: EDIT mode ...*). Pressing the same knob mode again shows the line too.
+- New manual page **How it fits together** (`docs/concepts.md`): the modes and layers, what the
+  knobs, pads and encoder do right now (with a diagram), and a typical session.
+- **The manual is split into pages** in `docs/`: *getting started*, *controls*, *pads*,
+  *reference* and *development*, with `docs/README.md` as the index (`docs/manual.md` is
+  gone). The checks now also test that every link in the docs works.
 
 ## 0.79
 

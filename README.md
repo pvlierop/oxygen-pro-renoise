@@ -49,13 +49,17 @@ play notes, edit the pattern or launch patterns, plus device control.
 3. Restart Renoise. The tool is in **Tools → Oxygen Pro**.
 
 On Linux, **"Use ALSA Sequencer for MIDI event scheduling"** (Edit > Preferences > MIDI) must be switched
-off, or Renoise crashes when quitting. See the manual for the details. On a Mac, keep the keyboard's computer type on
+off, or Renoise crashes when quitting. See [the manual](docs/getting-started.md#linux-renoises-alsa-midi-scheduler) for the details. On a Mac, keep the keyboard's computer type on
 *Mac* (the shortcut pads then use Cmd).
 
 ## Documentation
 
-The full manual, with every control, the colours, troubleshooting and the technical
-reference, is in **[docs/manual.md](docs/manual.md)**. What changed in each version is in
+The full manual is in **[docs/](docs/README.md)**:
+[getting started](docs/getting-started.md) (installation, setup, settings, troubleshooting),
+[how it fits together](docs/concepts.md) (the modes and layers; read this first),
+[controls](docs/controls.md), [pads](docs/pads.md),
+[reference](docs/reference.md) (colours, MIDI messages) and
+[development](docs/development.md) (code layout, tests). What changed in each version is in
 the **[changelog](CHANGELOG.md)**.
 
 ## Tests
