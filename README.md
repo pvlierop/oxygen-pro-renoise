@@ -79,6 +79,14 @@ tests/run.sh
 
 It needs `luajit` or `lua5.1` (and `luac5.1` for the syntax check).
 
+## AI assistance
+
+This tool was made with the help of an AI coding assistant ([Kiro](https://kiro.dev)).
+The AI wrote most of the code, the tests and the documentation. The author set the goals and the
+design, tried every change on a real Oxygen Pro 49 (Linux and macOS), and decides what is released.
+The automatic tests check the logic without the keyboard; how the keyboard itself behaves was
+checked by hand. If you find a bug, please [open an issue](https://github.com/pvlierop/oxygen-pro-renoise/issues).
+
 ## Credits
 
 - The keyboard's DAW protocol follows the open-source Oxygen Pro extension of

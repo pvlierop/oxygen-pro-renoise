@@ -7,6 +7,7 @@ Versions 0.1 to 0.26 are summarised from notes and are less detailed.
 
 ## 0.80
 
+- The README says that the tool was made with the help of an AI coding assistant (Kiro).
 - **Manifest completed** for the Renoise tools page: a valid category (*Control, Hardware, MIDI*; the old
   one was not on Renoise's list), a short description first, the author with a contact link, the platforms
   (Windows, Mac, Linux; Windows is untested), the license, the repository, homepage and documentation
