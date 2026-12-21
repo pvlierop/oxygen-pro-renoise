@@ -44,7 +44,10 @@ python3 docs/img/make_keyboard.py   # likewise make_pads.py, make_knobs.py, make
    that expose the private one). Don't write personal data into files.
 4. **No unrequested features or refactors.** For bigger changes, say what you will do and wait.
 5. **No M-Audio photos or logos in the repo** (copyright, trademark). The pictures are our own drawings.
-6. **Tests do not replace the keyboard.** The mock follows the API docs; real behaviour is checked
+6. **Review notes:** the owner writes `<!-- REVIEW: ... -->` in the docs while reading. Find them with
+   `grep -rn "REVIEW" README.md docs/`, handle each one (ask when unclear), and remove the marker.
+   `tests/check_docs.lua` fails while a note is left.
+7. **Tests do not replace the keyboard.** The mock follows the API docs; real behaviour is checked
    by the owner on the hardware. Say so when something can only be verified there.
 
 ## Technical facts and gotchas
