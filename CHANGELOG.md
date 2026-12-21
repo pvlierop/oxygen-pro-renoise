@@ -7,6 +7,8 @@ Versions 0.1 to 0.26 are summarised from notes and are less detailed.
 
 ## 0.81
 
+- Docs: *Getting started* is shorter: a short installation (no file tree, no Duplex line), a shorter note
+  about macOS and Windows and ALSA, and fewer details under the settings window.
 - `AGENTS.md` (notes for AI assistants and contributors: layout, commands, rules, gotchas, decisions) and two project skills in `.agents/skills/` (release, regenerate the pictures).
 - Docs: the **Volume** knob mode is gone from the knob picture and the pages. The keyboard has no pad
   for it (only Pan, Device and Sends), and the faders are the volume controls. The unused volume knob

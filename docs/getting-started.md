@@ -6,34 +6,12 @@
 
 ## Installation
 
-The tool lives in a folder named after its ID, in Renoise's `Scripts/Tools` folder:
+Drag `com.pvlierop.OxygenPro_V<version>.xrnx` onto the Renoise window. You find it on the
+[releases page](https://github.com/pvlierop/oxygen-pro-renoise/releases). Or unzip it into a folder
+named `com.pvlierop.OxygenPro.xrnx` in Renoise's `Scripts/Tools` folder (on Linux
+`~/.config/Renoise/V3.5.4/Scripts/Tools/`).
 
-```
-~/.config/Renoise/V3.5.4/Scripts/Tools/com.pvlierop.OxygenPro.xrnx/
-├── main.lua        (starts the tool: loads the parts in oxygen_pro/, menu entries)
-├── oxygen_pro/     (the parts of the tool, one file each; see Code layout in development.md)
-├── manifest.xml
-├── README.md
-├── LICENSE
-├── docs/           (this manual: README.md is the index)
-├── oxygen.log      (created by the tool: errors and connection messages)
-├── preferences.xml (created by Renoise: your settings)
-└── tests/          (automatic tests, run outside Renoise; see Tests in development.md)
-    ├── run.sh      all checks: syntax, globals, tests
-    ├── run.lua     test runner
-    ├── mock.lua    imitation of the Renoise API and the keyboard
-    └── test_*.lua  the tests
-```
-
-You can also install the packaged file `com.pvlierop.OxygenPro_V<version>.xrnx`
-(made with `./build.sh`, or from the releases) by dragging it onto the Renoise window.
-
-Restart Renoise after installing or updating. The tool shows up under
-**Tools → Oxygen Pro**. Renoise loads `main.lua`, which loads the files in `oxygen_pro/`; the `tests`
-folder doesn't affect the tool.
-
-Make sure no **Duplex** configuration is running on the same port. Otherwise both
-tools react to the keyboard.
+Restart Renoise. The tool is under **Tools → Oxygen Pro**.
 
 ---
 
@@ -108,8 +86,7 @@ the keyboard outside Renoise. It still keeps a Renoise output open on the port,
 unused, because ALSA only keeps the keyboard's output alive while some client uses
 it.
 
-On macOS and Windows Renoise doesn't use ALSA, so this doesn't apply: the *Keyboard
-output* row is hidden there, and the tool always sends through Renoise's MIDI output.
+On macOS and Windows Renoise doesn't use ALSA, and the tool always sends through Renoise's MIDI output.
 The settings window shows the scheduler instruction for your choice (Linux only).
 The setting itself is `EnableAlsaMidiScheduler` (in the `MidiIO` section of `Config.xml`).
 
@@ -140,38 +117,16 @@ Preferences → Keys: *Oxygen Pro Settings...*
 | Options | **Encoder speed**: multiplies the cursor steps of the encoder in edit mode, like a mouse pointer speed (Normal, ×2, ×3, ×4). Back + turn is not affected | Normal |
 | | **Takeover mode** for faders and knobs: Immediate, Catch or Scale (see [Takeover mode](controls.md#takeover-mode)) | Catch |
 
-- Next to the title **Keyboard connection** a coloured indicator shows the state:
-  green **Connected**, red **Not connected** with the reason, grey **Disabled**.
-- The instruction in each group is one heading, *Renoise MIDI setup (Edit > Preferences >
-  MIDI)*, with the steps as lines below it. In the keyboard group the first line is the
-  keys port. On **Linux** a second line follows, for Renoise's **ALSA MIDI scheduler**, and
-  it follows your choice at *Keyboard output*: *Switch OFF "Use ALSA Sequencer for MIDI
-  event scheduling"* with *Renoise MIDI output*, *Switch ON …* with *aseqsend (outside
-  Renoise)*. On macOS and Windows there is no such row or line, and the output always goes
-  through Renoise's MIDI output. The reason (the crash when quitting, and the program
-  `aseqsend` that is needed) is in the tooltip of the *Keyboard output* row.
-- Both the keyboard group and the pads group end with the same instruction: *Renoise
-  MIDI setup (Edit > Preferences > MIDI): Add '…' as MIDI input device.* The port name is
-  the real one for your system: the keys port (`Oxygen Pro 49 USB MIDI`), and for the pads
-  `Midi Through Port-0` (Linux), `IAC Driver Bus 1` (macOS) or your loopMIDI port
-  (Windows). **Without that step in Renoise's preferences the keys or the pads stay
-  silent**: the tool can't check it for you.
-- On a **Mac** the pads group starts with a block *Audio MIDI Setup app (Window > Show
-  MIDI Studio > IAC Driver)*: check "Device is online", and use the default bus or add your
-  own. This is a separate program, not part of Renoise. On Windows the block is *loopMIDI
-  app*: make a port. After that comes the Renoise block with the preferences step.
-- A red line appears under the pad settings only when there is a problem with the pad
-  port (none found). A port you picked is visible in the list.
-- At the top of the window is the **Enabled** checkbox: the switch for the **whole tool**.
-  Off, the tool disconnects from the keyboard, the LEDs go out, and the keyboard is just a
-  MIDI keyboard. The same switch is in the menu: **Tools > Oxygen Pro > Enabled**.
-- Changes apply straight away: the tool reconnects and resends the startup SysEx.
-- All settings are saved.
-- A chosen port that isn't connected stays selected, marked *(not connected)*. The
-  tool reconnects on its own once the port is back.
-- **Reconnect** forces a fresh connection.
-
-The Tools menu also has **Enabled** and **Reconnect**.
+- A coloured indicator next to **Keyboard connection** shows the state: green *Connected*, red
+  *Not connected* (with the reason), grey *Disabled*.
+- Each group ends with the steps for **Renoise MIDI setup** (Edit > Preferences > MIDI): add the
+  port it shows as a MIDI input device. **Without that step the keys or the pads stay silent.** The
+  tool can't check it for you. On a Mac and on Windows the pads group first has a short step outside
+  Renoise (the IAC Driver, or loopMIDI).
+- **Enabled** at the top switches the whole tool on or off (also in **Tools > Oxygen Pro**).
+  **Reconnect** forces a fresh connection.
+- Changes apply at once and are saved. A port that isn't connected stays selected, marked
+  *(not connected)*, and the tool reconnects when it is back.
 
 ## Troubleshooting
 
@@ -189,4 +144,3 @@ The Tools menu also has **Enabled** and **Reconnect**.
 ---
 
 [Index](README.md) · [Getting started](getting-started.md) · [How it fits together](concepts.md) · [Cheat sheet](cheatsheet.md) · [Controls](controls.md) · [Pads](pads.md) · [Reference](reference.md) · [Development](development.md)
-
