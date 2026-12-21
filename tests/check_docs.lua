@@ -1,5 +1,5 @@
---[[ Checks the links in README.md and docs/*.md: the file exists, and for a #anchor the
-heading exists in that file (GitHub's anchor rules). Usage: luajit tests/check_docs.lua <tool dir> ]]
+--[[ Checks README.md and docs/*.md: the links (the file exists, and for a #anchor the heading
+exists in that file, GitHub's anchor rules), and that no review note is left. Usage: luajit tests/check_docs.lua <tool dir> ]]
 
 local root = arg[1] or "."
 
@@ -48,6 +48,11 @@ for _, file in ipairs(files) do
   local text = read(root .. "/" .. file)
   local dir = file:match("^(.*)/[^/]*$") or ""
   for lineno, line in ipairs(prose(text)) do
+    -- a review note (<!-- REVIEW: ... -->, also the mistyped <!REVIEW ...>) must not reach main
+    if line:match("<!%-%-%s*REVIEW") or line:match("<!%s*REVIEW") then
+      print(("  %s:%d: review note left in the docs: %s"):format(file, lineno, line:sub(1, 70)))
+      errors = errors + 1
+    end
     for target in line:gmatch("%]%(([^)]*)%)") do
       if not target:match("^%a+://") and not target:match("^mailto:") then
         checked = checked + 1

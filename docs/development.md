@@ -50,8 +50,8 @@ It runs five checks:
    forgotten `local` shows up here)
 3. **manifest**: `manifest.xml` has the required tags, valid categories, existing files, and
    a cover and thumbnail of the right size (`tests/check_manifest.lua`)
-4. **docs links**: every link in `README.md` and `docs/*.md` points to a file and a
-   heading that exist (`tests/check_docs.lua`)
+4. **docs links and notes**: every link in `README.md` and `docs/*.md` points to a file and a
+   heading that exist, and no review note is left (`tests/check_docs.lua`)
 5. **tests**: all `tests/test_*.lua`, with a summary such as *57 passed, 0 failed*.
    The exit code is 1 when something fails.
 
@@ -103,4 +103,16 @@ To make a release:
 2. On `main`: `git tag v0.81 && git push origin v0.81`.
 
 The tag must match `<Version>`: `v0.81` needs `<Version>0.81</Version>`, or the workflow stops.
+
+## Review notes
+
+When you read the docs and want something changed, write a note in the page, on the line above
+the text it is about:
+
+```
+<!-- REVIEW: your note, in your own words -->
+```
+
+The note is invisible on GitHub. Tell the assistant, or search for `REVIEW:`. The change is made, and the
+note removed. `tests/run.sh` (and CI) fails while a note is left, so a note can't reach `main`.
 

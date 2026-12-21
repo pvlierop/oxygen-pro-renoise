@@ -7,6 +7,8 @@ Versions 0.1 to 0.26 are summarised from notes and are less detailed.
 
 ## 0.81
 
+- The docs check also fails when a review note (`<!-- REVIEW: ... -->`) is left in the docs, so a note
+  can't reach `main`. How to write notes: *Development*.
 - Docs: *Getting started* is shorter: a short installation (no file tree, no Duplex line), a shorter note
   about macOS and Windows and ALSA, and fewer details under the settings window.
 - `AGENTS.md` (notes for AI assistants and contributors: layout, commands, rules, gotchas, decisions) and two project skills in `.agents/skills/` (release, regenerate the pictures).
